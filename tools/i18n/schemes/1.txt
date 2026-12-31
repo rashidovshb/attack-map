@@ -1,0 +1,268 @@
+@pc 1 Программа хочет открыть файл|Dastur faylni ochmoqchi|A program wants to open a file
+A box:Программа|Dastur|Program ; srv:Система|Tizim|System ; disk:Диск|Disk|Disk
+> 0 1 n открой otchet.docx|otchet.docx och|open otchet.docx
+: Программа не трогает диск сама. Она просит систему.|Dastur diskka o‘zi tegmaydi. U tizimdan so‘raydi.|The program never touches the disk itself. It asks the system.
+> 1 1 n кто просит?|kim so‘rayapti?|who is asking?
+= 1 запустил: anna|ishga tushirgan: anna|started by: anna
+: Система смотрит, от чьего имени запущена программа и что этому человеку можно.|Tizim dastur kim nomidan ishga tushganini va unga nima mumkinligini tekshiradi.|The system checks whose name the program runs under and what that person may do.
+> 1 2 d читать|o‘qish|read
+: Право есть. Система сама читает файл с диска.|Huquq bor. Tizim faylni diskdan o‘zi o‘qiydi.|The right is there. The system reads the file from the disk.
+> 1 0 d содержимое|fayl ichi|contents
+: Программа получает готовые данные.|Dastur tayyor ma’lumotni oladi.|The program gets the data.
+> 0 1 a удали системный файл|tizim faylini o‘chir|delete a system file
+: Теперь та же программа просит лишнего. Так ведёт себя и вирус.|Endi o‘sha dastur ortiqcha narsa so‘raydi. Virus ham shunday qiladi.|Now the same program asks for too much. A virus behaves this way too.
+> 1 0 x нельзя|mumkin emas|denied
+: У обычного человека нет такого права, значит, нет и у программы. Поэтому не работайте под администратором.|Oddiy odamda bunday huquq yo‘q, demak dasturda ham yo‘q. Shuning uchun administrator nomidan ishlamang.|An ordinary user has no such right, so the program has none either. That is why you should not work as administrator.
+@cmd 2 Что делает ping|ping nima qiladi|What ping does
+A pc:Вы|Siz|You ; rt:Роутер|Router|Router ; srv:Сервер|Server|Server
+> 0 1 n вы здесь?|shu yerdamisiz?|are you there?
+= 0 TTL 64
+: Компьютер отправляет маленький вопрос. В нём есть счётчик TTL.|Kompyuter kichik savol yuboradi. Unda TTL hisoblagichi bor.|The computer sends a small question. It carries a counter, TTL.
+> 1 2 n TTL 63
+: Каждый роутер на пути уменьшает TTL на один. Дошло до нуля, пакет выбрасывают, чтобы он не кружил вечно.|Yo‘ldagi har bir router TTL ni bittaga kamaytiradi. Nolga yetsa, paket tashlanadi, aks holda u abadiy aylanardi.|Every router on the way lowers TTL by one. At zero the packet is dropped, so it cannot circle forever.
+> 2 0 d я здесь|shu yerdaman|I am here
+= 0 time=12 ms
+: Ответ вернулся. time показывает, сколько заняла дорога туда и обратно.|Javob qaytdi. time borib-kelish qancha vaqt olganini ko‘rsatadi.|The answer is back. time shows how long the round trip took.
+> 0 2 x вы здесь?|shu yerdamisiz?|are you there?
+= 0 timeout
+: Нет ответа ещё не значит, что сервер выключен. Экран на пути мог запретить именно ping.|Javob yo‘qligi server o‘chiq degani emas. Yo‘ldagi ekran aynan ping ni taqiqlagan bo‘lishi mumkin.|No answer does not mean the server is off. A firewall on the way may block ping itself.
+@sub 1 Сосед или другая сеть?|Qo‘shnimi yoki boshqa tarmoqmi?|Neighbour or another network?
+A pc:192.168.1.10 ; pc:192.168.1.55 ; rt:Шлюз|Shlyuz|Gateway ; srv:192.168.2.20
+> 0 0 n маска /24|maska /24|mask /24
+= 0 сеть 192.168.1|tarmoq 192.168.1|network 192.168.1
+: Маска /24 говорит: первые три числа это сеть, последнее это номер в ней.|/24 maska aytadi: birinchi uchta son tarmoq, oxirgisi undagi raqam.|Mask /24 says: the first three numbers are the network, the last is the number in it.
+> 0 1 d для .1.55|.1.55 uchun|for .1.55
+: Первые три числа совпали. Это сосед, пакет идёт к нему напрямую.|Birinchi uchta son bir xil. Bu qo‘shni, paket unga to‘g‘ridan-to‘g‘ri boradi.|The first three numbers match. It is a neighbour, the packet goes straight there.
+> 0 2 n для .2.20|.2.20 uchun|for .2.20
+: Третье число другое. Это чужая сеть, поэтому пакет отдают шлюзу.|Uchinchi son boshqa. Bu boshqa tarmoq, shuning uchun paket shlyuzga beriladi.|The third number differs. It is another network, so the packet goes to the gateway.
+> 2 3 d для .2.20|.2.20 uchun|for .2.20
+: Шлюз стоит в обеих сетях и передаёт дальше. Неверная маска ломает именно этот выбор.|Shlyuz ikkala tarmoqda ham turadi va paketni uzatadi. Noto‘g‘ri maska aynan shu tanlovni buzadi.|The gateway stands in both networks and passes it on. A wrong mask breaks exactly this choice.
+@dev 0 Метка VLAN: появляется и исчезает|VLAN belgisi: paydo bo‘ladi va yo‘qoladi|The VLAN tag appears and disappears
+A pc:ПК|PK|PC ; sw:SW1 ; sw:SW2 ; srv:1С|1C|1C ; pc:Гость|Mehmon|Guest
+> 0 1 n кадр без метки|belgisiz kadr|untagged frame
+: Компьютер ничего не знает о VLAN и шлёт обычный кадр.|Kompyuter VLAN haqida hech narsa bilmaydi va oddiy kadr yuboradi.|The computer knows nothing about VLANs and sends an ordinary frame.
+> 1 1 n + VLAN 20
+= 1 порт access 20|port access 20|port access 20
+: Порт access приписан к VLAN 20. Коммутатор запоминает, чей это кадр.|access port VLAN 20 ga biriktirilgan. Kommutator kadr kimniki ekanini eslab qoladi.|The access port belongs to VLAN 20. The switch notes whose frame it is.
+> 1 2 d VLAN 20
+= 2 trunk
+: По линии trunk идут кадры разных VLAN, поэтому на каждом видна метка.|trunk liniyasidan turli VLAN kadrlari o‘tadi, shuning uchun har birida belgi bor.|Frames of different VLANs share the trunk line, so each one carries a tag.
+> 2 3 d кадр без метки|belgisiz kadr|untagged frame
+: На выходе метку снимают. Сервер получает обычный кадр.|Chiqishda belgi olib tashlanadi. Server oddiy kadr oladi.|The tag is removed at the exit. The server gets an ordinary frame.
+> 2 4 x VLAN 20
+= 4 VLAN 30
+: Гость сидит в VLAN 30. Чужой кадр к нему не попадёт, хотя коммутатор тот же.|Mehmon VLAN 30 da. Kommutator bitta bo‘lsa ham, begona kadr unga tushmaydi.|The guest sits in VLAN 30. Another VLAN’s frame never reaches it, though the switch is the same.
+@rt 0 Каждый роутер решает сам|Har bir router o‘zi qaror qiladi|Every router decides for itself
+A pc:10.1.0.5 ; rt:R1 ; rt:R2 ; srv:10.3.0.9
+> 0 1 n для 10.3.0.9|10.3.0.9 uchun|for 10.3.0.9
+: Компьютер отдаёт пакет своему шлюзу R1.|Kompyuter paketni o‘z shlyuzi R1 ga beradi.|The computer hands the packet to its gateway, R1.
+> 1 1 n ищу строку|qatorni qidiraman|looking up the row
+= 1 10.3.0.0/24 → R2
+: R1 не знает всего пути. Он знает только следующий шаг.|R1 butun yo‘lni bilmaydi. U faqat keyingi qadamni biladi.|R1 does not know the whole path. It only knows the next step.
+> 1 2 d для 10.3.0.9|10.3.0.9 uchun|for 10.3.0.9
+= 2 10.3.0.0/24 рядом|10.3.0.0/24 yonida|10.3.0.0/24 connected
+: Адрес получателя не меняется всю дорогу. Меняется только сосед, которому отдают кадр.|Qabul qiluvchi manzili yo‘l davomida o‘zgarmaydi. Faqat kadr beriladigan qo‘shni o‘zgaradi.|The destination address stays the same all the way. Only the neighbour who gets the frame changes.
+> 2 3 d для 10.3.0.9|10.3.0.9 uchun|for 10.3.0.9
+: R2 подключён к этой сети и отдаёт пакет серверу.|R2 shu tarmoqqa ulangan va paketni serverga beradi.|R2 is connected to that network and delivers the packet.
+> 3 2 n ответ для 10.1.0.5|10.1.0.5 uchun javob|reply for 10.1.0.5
+: Обратный путь ищут заново.|Qaytish yo‘li yangidan qidiriladi.|The way back is looked up again.
+> 2 1 x ответ для 10.1.0.5|10.1.0.5 uchun javob|reply for 10.1.0.5
+= 2 нет 10.1.0.0|10.1.0.0 yo‘q|no 10.1.0.0
+: Частая ошибка: туда маршрут есть, а обратно нет. Снаружи это выглядит как «сервер не отвечает».|Ko‘p uchraydigan xato: borish yo‘li bor, qaytishi yo‘q. Tashqaridan bu «server javob bermayapti» bo‘lib ko‘rinadi.|A common mistake: a route there but none back. From outside it looks like “the server is not answering”.
+@rt 3 Шлюз сломался, а люди не заметили|Shlyuz buzildi, odamlar sezmadi|The gateway failed and nobody noticed
+A pc:Офис|Ofis|Office ; rt:R1 ; rt:R2 ; cloud:Интернет|Internet|Internet
+> 0 1 d шлюз .1|shlyuz .1|gateway .1
+= 1 главный|asosiy|active
+= 2 ждёт|kutmoqda|standby
+: У двух роутеров один общий адрес .1. Сейчас им владеет R1.|Ikki routerning bitta umumiy manzili bor: .1. Hozir u R1 da.|Two routers share one address, .1. Right now R1 holds it.
+> 1 2 n я жив|men tirikman|I am alive
+: R1 каждую секунду говорит соседу, что работает.|R1 har soniyada qo‘shnisiga ishlayotganini aytadi.|Every second R1 tells its neighbour that it works.
+> 1 1 x сбой|nosozlik|failure
+= 1 молчит|jim|silent
+: R1 сломался и замолчал.|R1 buzildi va jim qoldi.|R1 failed and went silent.
+> 2 2 d адрес .1 теперь мой|.1 manzil endi meniki|address .1 is mine now
+= 2 главный|asosiy|active
+: R2 не слышит соседа несколько секунд и забирает адрес себе.|R2 bir necha soniya qo‘shnisini eshitmaydi va manzilni o‘ziga oladi.|R2 hears nothing for a few seconds and takes the address over.
+> 0 2 d шлюз .1|shlyuz .1|gateway .1
+: Компьютеры ничего не меняли. Для них шлюз тот же.|Kompyuterlarda hech narsa o‘zgarmadi. Ular uchun shlyuz o‘sha.|Nothing changed on the computers. For them the gateway is the same.
+> 2 3 d в интернет|internetga|to the internet
+: Работа продолжается. Так делают HSRP и VRRP.|Ish davom etadi. HSRP va VRRP shunday qiladi.|Work goes on. This is what HSRP and VRRP do.
+@svc 0 DHCP: четыре слова до адреса|DHCP: manzilgacha to‘rtta so‘z|DHCP: four words to an address
+A pc:Новый ПК|Yangi kompyuter|New PC ; srv:DHCP
+> 0 1 n Discover
+= 0 адреса нет|manzil yo‘q|no address
+: «Есть кто-нибудь? Мне нужен адрес». Это крик на всю сеть.|«Kimdir bormi? Menga manzil kerak». Bu butun tarmoqqa aytiladi.|“Is anyone there? I need an address.” It is a shout to the whole network.
+> 1 0 n Offer: .20
+: Сервер предлагает свободный адрес.|Server bo‘sh manzil taklif qiladi.|The server offers a free address.
+> 0 1 n Request: .20
+: «Беру этот». Тоже вслух, чтобы другие серверы знали.|«Shuni olaman». Bu ham ovoz chiqarib, boshqa serverlar bilsin deb.|“I will take this one.” Also aloud, so other servers know.
+> 1 0 d Ack: .20
+= 0 192.168.1.20
+= 1 .20 занят 8 ч|.20 band, 8 soat|.20 leased, 8 h
+: Сервер подтверждает и отдаёт всё сразу: адрес, маску, шлюз и DNS. На время, а не навсегда.|Server tasdiqlaydi va hammasini birdan beradi: manzil, maska, shlyuz va DNS. Vaqtincha, abadiy emas.|The server confirms and hands over everything: address, mask, gateway and DNS. For a time, not forever.
+@svc 1 Имя превращается в адрес|Nom manzilga aylanadi|A name becomes an address
+A pc:Вы|Siz|You ; srv:DNS провайдера|Provayder DNS|Provider DNS ; srv:Корень и .example|Ildiz va .example|Root and .example ; srv:DNS сайта|Sayt DNS|Site DNS
+> 0 1 n shop.example ?
+: Браузер знает имя, а сети нужен адрес.|Brauzer nomni biladi, tarmoqqa esa manzil kerak.|The browser knows a name, but the network needs an address.
+> 1 2 n кто знает shop.example ?|shop.example ni kim biladi?|who knows shop.example ?
+: Сервер не знает ответа и идёт с самого верха.|Server javobni bilmaydi va eng yuqoridan boshlaydi.|The server does not know and starts from the very top.
+> 2 1 n спроси DNS сайта|sayt DNS idan so‘ra|ask the site’s DNS
+: Верх не хранит адреса сайтов. Он знает, кто за них отвечает.|Yuqori daraja sayt manzillarini saqlamaydi. U kim javobgar ekanini biladi.|The top does not keep site addresses. It knows who is responsible for them.
+> 1 3 n shop.example ?
+: Вопрос доходит до хозяина имени.|Savol nom egasiga yetib boradi.|The question reaches the owner of the name.
+> 3 1 d 203.0.113.9
+= 1 помнит 1 час|1 soat eslaydi|remembers for 1 hour
+: Ответ сохраняют на время. Поэтому смена адреса видна не сразу.|Javob bir muddat saqlanadi. Shuning uchun manzil o‘zgarishi darrov ko‘rinmaydi.|The answer is kept for a while. That is why an address change is not seen at once.
+> 1 0 d 203.0.113.9
+: Теперь браузер может открыть сайт. Кто подменит этот ответ, тот уведёт вас на свой сайт.|Endi brauzer saytni ocha oladi. Kim shu javobni almashtirsa, sizni o‘z saytiga olib ketadi.|Now the browser can open the site. Whoever fakes this answer leads you to their own site.
+@svc 2 NAT: один адрес на весь офис|NAT: butun ofisga bitta manzil|NAT: one address for the whole office
+A pc:192.168.1.20 ; rt:Роутер|Router|Router ; srv:Сайт|Sayt|Site
+> 0 1 n от 192.168.1.20:51000|192.168.1.20:51000 dan|from 192.168.1.20:51000
+: Внутренний адрес в интернете не работает. Его надо заменить.|Ichki manzil internetda ishlamaydi. Uni almashtirish kerak.|An internal address does not work on the internet. It must be replaced.
+> 1 1 n записываю|yozib qo‘yaman|writing it down
+= 1 51000 ↔ .1.20
+: Роутер записывает в таблицу, кто спросил.|Router jadvalga kim so‘raganini yozadi.|The router writes in a table who asked.
+> 1 2 d от 198.51.100.7:51000|198.51.100.7:51000 dan|from 198.51.100.7:51000
+: Сайт видит только общий адрес офиса.|Sayt faqat ofisning umumiy manzilini ko‘radi.|The site sees only the office’s shared address.
+> 2 1 n ответ на :51000|:51000 ga javob|reply to :51000
+: Ответ приходит на общий адрес.|Javob umumiy manzilga keladi.|The reply comes to the shared address.
+> 1 0 d ответ для .1.20|.1.20 uchun javob|reply for .1.20
+: По таблице роутер находит нужный компьютер.|Router jadvaldan kerakli kompyuterni topadi.|The router finds the right computer in the table.
+> 2 1 x стук на :3389|:3389 ga urinish|knock on :3389
+: Строки в таблице нет, отдавать некому. Но NAT это не экран: защищает правило, а не подмена адреса.|Jadvalda qator yo‘q, beradigan odam yo‘q. Lekin NAT ekran emas: manzil almashtirish emas, qoida himoya qiladi.|There is no row in the table, so there is nobody to give it to. But NAT is not a firewall: the rule protects, not the address swap.
+@l2s 0 Чужой DHCP в розетке|Rozetkadagi begona DHCP|A rogue DHCP in the wall socket
+A pc:Сотрудник|Xodim|Employee ; sw:Коммутатор|Switch|Switch ; srv:Свой DHCP|O‘z DHCP|Real DHCP ; bad:Чужая коробка|Begona quti|Rogue box
+> 0 1 n Discover
+: Компьютер просит адрес и верит первому, кто ответит.|Kompyuter manzil so‘raydi va birinchi javobga ishonadi.|The computer asks for an address and trusts whoever answers first.
+> 3 1 a Offer: шлюз это я|Offer: shlyuz bu men|Offer: I am the gateway
+: Чужая коробка отвечает быстрее. Если ей поверить, весь трафик пойдёт через неё.|Begona quti tezroq javob beradi. Unga ishonilsa, butun trafik u orqali o‘tadi.|The rogue box answers faster. If believed, all traffic would go through it.
+> 1 3 x порт не доверенный|port ishonchsiz|port not trusted
+= 1 snooping: порт 24|snooping: port 24|snooping: port 24
+: DHCP snooping знает, что настоящий сервер только на порту 24. Остальным отвечать запрещено.|DHCP snooping haqiqiy server faqat 24-portda ekanini biladi. Boshqalarga javob berish taqiqlangan.|DHCP snooping knows the real server is only on port 24. No one else may answer.
+> 2 1 n Offer: .20
+: Ответ настоящего сервера пропускают.|Haqiqiy server javobi o‘tkaziladi.|The real server’s answer is let through.
+> 1 0 d Offer: .20
+= 1 .20 = порт 7|.20 = 7-port|.20 = port 7
+: Коммутатор записывает, какой адрес на каком порту. По этой записи работают и две другие защиты: DAI и IP Source Guard.|Kommutator qaysi manzil qaysi portda ekanini yozadi. Yana ikki himoya shu yozuvga tayanadi: DAI va IP Source Guard.|The switch records which address is on which port. Two more defences use this record: DAI and IP Source Guard.
+@prx 1 Прямой прокси: выход сотрудников|To‘g‘ri proksi: xodimlar chiqishi|Forward proxy: the way out for staff
+A pc:Сотрудник|Xodim|Employee ; box:Прокси|Proksi|Proxy ; srv:Сайт|Sayt|Site ; bad:Плохой сайт|Yomon sayt|Bad site
+> 0 1 n хочу news.example|news.example kerak|I want news.example
+: Компьютер не идёт в интернет сам. Он просит прокси.|Kompyuter internetga o‘zi chiqmaydi. U proksidan so‘raydi.|The computer does not go to the internet itself. It asks the proxy.
+> 1 1 n кто и куда?|kim va qayerga?|who and where?
+= 1 anna → news.example
+: Прокси проверяет имя человека и сайт по списку. И записывает.|Proksi odam nomini va saytni ro‘yxat bo‘yicha tekshiradi. Va yozib qo‘yadi.|The proxy checks the person and the site against a list. And writes it down.
+> 1 2 d от имени прокси|proksi nomidan|on the proxy’s behalf
+: Сайт видит адрес прокси, а не сотрудника.|Sayt xodimni emas, proksi manzilini ko‘radi.|The site sees the proxy’s address, not the employee’s.
+> 2 0 d страница|sahifa|page
+: Ответ возвращается тем же путём, через посредника.|Javob o‘sha yo‘l bilan, vositachi orqali qaytadi.|The answer comes back the same way, through the middleman.
+> 0 1 a вирус звонит хозяину|virus egasiga qo‘ng‘iroq qilmoqda|malware calls its owner
+: На компьютере вирус. Ему тоже нужен выход.|Kompyuterda virus bor. Unga ham chiqish kerak.|There is malware on the computer. It needs a way out too.
+> 1 3 x сайта нет в списке|sayt ro‘yxatda yo‘q|site not allowed
+= 1 DENY anna
+: Мимо прокси экран не пускает, а прокси отказал. В журнале осталась строка, по ней вирус и найдут.|Ekran proksini chetlab o‘tkazmaydi, proksi esa rad etdi. Jurnalda qator qoldi, virusni shu orqali topishadi.|The firewall allows no way around the proxy, and the proxy refused. A line stays in the log, and it gives the malware away.
+@vpn 1 Письмо внутри письма|Xat ichida xat|A letter inside a letter
+A pc:Дом|Uy|Home ; cloud:Интернет|Internet|Internet ; fw:Шлюз VPN|VPN shlyuzi|VPN gateway ; srv:Сервер|Server|Server
+> 0 0 n для 10.0.20.30|10.0.20.30 uchun|for 10.0.20.30
+= 0 внутри: 10.0.20.30|ichida: 10.0.20.30|inside: 10.0.20.30
+: Вы открываете внутренний сервер. С таким адресом пакет по интернету не пройдёт.|Siz ichki serverni ochyapsiz. Bunday manzilli paket internetdan o‘tmaydi.|You open an internal server. A packet with that address will not cross the internet.
+> 0 0 d шифрую и кладу в новый конверт|shifrlab, yangi konvertga solaman|encrypt and wrap
+= 0 снаружи: шлюз|manzil: shlyuz|outside: gateway
+: Клиент VPN шифрует весь пакет и кладёт его в новый, с адресом шлюза компании.|VPN mijozi butun paketni shifrlaydi va kompaniya shlyuzi manzili yozilgan yangi paketga soladi.|The VPN client encrypts the whole packet and puts it into a new one addressed to the company gateway.
+> 0 1 d •••••• UDP 51820
+= 1 видит: ••••|ko‘radi: ••••|sees: ••••
+: Провайдер и чужой Wi-Fi видят, что вы говорите со шлюзом. О чём, не видят.|Provayder va begona Wi-Fi siz shlyuz bilan gaplashayotganingizni ko‘radi. Nima haqida ekanini ko‘rmaydi.|The provider and foreign Wi-Fi see that you talk to the gateway. Not what about.
+> 1 2 d •••••• UDP 51820
+: Шлюз снимает внешний конверт и расшифровывает.|Shlyuz tashqi konvertni olib, shifrni ochadi.|The gateway removes the outer envelope and decrypts.
+> 2 3 d для 10.0.20.30|10.0.20.30 uchun|for 10.0.20.30
+: Дальше пакет идёт обычным путём, уже открыто. Поэтому за шлюзом тоже нужны правила: туннель не значит доверие.|Keyin paket odatdagi yo‘ldan, ochiq holda boradi. Shuning uchun shlyuz ortida ham qoidalar kerak: tunnel ishonch degani emas.|From here the packet travels normally, in the open. So rules are needed behind the gateway too: a tunnel does not mean trust.
+@ngx 2 NGINX спереди, программа сзади|Oldinda NGINX, orqada dastur|NGINX in front, the program behind
+A pc:Клиент|Mijoz|Client ; srv:NGINX ; disk:Папка|Papka|Folder ; box:Программа|Dastur|Program
+> 0 1 n GET /logo.png
+: Клиент просит картинку.|Mijoz rasm so‘raydi.|The client asks for a picture.
+> 1 2 n /var/www/logo.png
+= 1 location /
+: Это просто файл. NGINX берёт его из папки сам, программу не беспокоит.|Bu oddiy fayl. NGINX uni papkadan o‘zi oladi, dasturni bezovta qilmaydi.|It is just a file. NGINX takes it from the folder and does not bother the program.
+> 1 0 d 200 OK
+: Быстро и дёшево.|Tez va arzon.|Fast and cheap.
+> 0 1 n POST /api/order
+: Теперь заказ. Его должна обработать программа.|Endi buyurtma. Uni dastur bajarishi kerak.|Now an order. The program must handle it.
+> 1 3 n X-Real-IP: клиент|X-Real-IP: mijoz|X-Real-IP: client
+= 1 location /api/
+: NGINX передаёт запрос внутрь и дописывает адрес клиента, иначе программа увидит только NGINX.|NGINX so‘rovni ichkariga uzatadi va mijoz manzilini qo‘shadi, aks holda dastur faqat NGINX ni ko‘radi.|NGINX passes the request inside and adds the client’s address, otherwise the program would see only NGINX.
+> 3 1 x нет ответа|javob yo‘q|no answer
+= 3 упала|yiqildi|crashed
+: Программа упала. NGINX жив, но спросить некого.|Dastur yiqildi. NGINX tirik, lekin so‘raydigan joyi yo‘q.|The program crashed. NGINX is alive but has nobody to ask.
+> 1 0 a 502 Bad Gateway
+: Отсюда код 502: дверь работает, а комната за ней пуста. Искать надо в программе.|502 kodi shundan: eshik ishlaydi, orqasidagi xona bo‘sh. Sababni dasturdan qidiring.|Hence 502: the door works, the room behind it is empty. Look for the cause in the program.
+@ctr 5 Порт снаружи и порт внутри|Tashqi port va ichki port|The outside port and the inside port
+A cloud:Снаружи|Tashqari|Outside ; srv:Сервер|Server|Server ; box:web ; box:db
+> 0 1 n :8080
+: Клиент стучится на порт сервера 8080.|Mijoz serverning 8080-portiga uriladi.|The client knocks on server port 8080.
+> 1 2 d :8080 → :80
+= 1 -p 8080:80
+: Docker знает: 8080 снаружи это 80 внутри контейнера web.|Docker biladi: tashqaridagi 8080 bu web konteyneri ichidagi 80.|Docker knows: 8080 outside is 80 inside the web container.
+> 2 3 d db:5432
+= 3 своя сеть|o‘z tarmog‘i|own network
+: Контейнеры в одной сети находят друг друга по имени.|Bitta tarmoqdagi konteynerlar bir-birini nomi bilan topadi.|Containers in one network find each other by name.
+> 0 1 a :5432
+: Чужой пробует базу снаружи.|Begona bazani tashqaridan sinaydi.|A stranger tries the database from outside.
+> 1 0 x порт не открыт|port ochilmagan|port not published
+: Для базы нет строки -p, поэтому снаружи её не видно. Лишний -p 5432:5432 открыл бы её всему миру.|Baza uchun -p yozilmagan, shuning uchun u tashqaridan ko‘rinmaydi. Ortiqcha -p 5432:5432 uni butun dunyoga ochgan bo‘lardi.|There is no -p for the database, so it is invisible outside. An extra -p 5432:5432 would open it to the world.
+@bsh 0 Конвейер: журнал проходит через сито|Konveyer: jurnal elakdan o‘tadi|A pipeline: the log goes through sieves
+A disk:auth.log ; box:grep ; box:awk ; box:sort | uniq -c ; man:Вы|Siz|You
+> 0 1 n 52 000 строк|52 000 qator|52,000 lines
+= 0 52 000
+: Весь журнал. Глазами его не прочитать.|Butun jurnal. Uni ko‘z bilan o‘qib bo‘lmaydi.|The whole log. You cannot read it by eye.
+> 1 2 n 940 строк|940 qator|940 lines
+= 1 Failed
+: grep оставил только строки о неудачных входах.|grep faqat muvaffaqiyatsiz kirish qatorlarini qoldirdi.|grep kept only the lines about failed logins.
+> 2 3 n 940 адресов|940 manzil|940 addresses
+= 2 $(NF-3)
+: awk взял из каждой строки одно поле: адрес.|awk har qatordan bitta maydonni oldi: manzil.|awk took one field from each line: the address.
+> 3 4 d 3 строки|3 qator|3 lines
+= 3 917 · 15 · 8
+: sort собрал одинаковые рядом, uniq посчитал. Осталось три адреса, и один стучался 917 раз.|sort bir xillarini yonma-yon qo‘ydi, uniq sanadi. Uchta manzil qoldi, bittasi 917 marta uringan.|sort put equal ones together, uniq counted them. Three addresses are left, and one knocked 917 times.
+@web 2 Как сайт вас помнит|Sayt sizni qanday eslaydi|How a site remembers you
+A pc:Браузер|Brauzer|Browser ; srv:Сайт|Sayt|Site ; bad:Чужой|Begona|Attacker
+> 0 1 n логин и пароль|login va parol|login and password
+: Пароль отправляют один раз.|Parol bir marta yuboriladi.|The password is sent once.
+> 1 0 d Set-Cookie: id=7f3a
+= 0 id=7f3a
+= 1 7f3a = anna
+: Сайт выдаёт длинный случайный номер, как номерок в гардеробе.|Sayt uzun tasodifiy raqam beradi, garderobdagi raqam kabi.|The site gives a long random number, like a cloakroom ticket.
+> 0 1 d Cookie: id=7f3a
+: Дальше браузер показывает номерок с каждым запросом. Пароль больше не нужен.|Keyin brauzer har so‘rovda shu raqamni ko‘rsatadi. Parol endi kerak emas.|From now on the browser shows the ticket with each request. The password is no longer needed.
+> 2 1 a Cookie: id=7f3a
+: Если номерок украли, сайт примет чужого за Анну. Даже без пароля и кода.|Raqam o‘g‘irlansa, sayt begonani Anna deb biladi. Parol va kodsiz ham.|If the ticket is stolen, the site takes the stranger for Anna. Even without the password or code.
+> 1 2 x сеанс закрыт|seans yopildi|session closed
+= 1 7f3a удалён|7f3a o‘chirildi|7f3a deleted
+: Поэтому cookie защищают: HttpOnly, Secure, короткий срок. Кнопка «выйти везде» убивает номерок на сервере.|Shuning uchun cookie himoyalanadi: HttpOnly, Secure, qisqa muddat. «Hamma joydan chiqish» tugmasi raqamni serverda o‘chiradi.|So cookies are protected: HttpOnly, Secure, a short life. “Log out everywhere” kills the ticket on the server.
+@web 3 Почему нельзя верить браузеру|Nega brauzerga ishonib bo‘lmaydi|Why you cannot trust the browser
+A man:Покупатель|Xaridor|Buyer ; srv:Сайт|Sayt|Site ; db:База|Baza|Database
+> 0 1 n id=15, цена=900 000|id=15, narx=900 000|id=15, price=900,000
+: Форма отправляет товар и цену. Всё это можно изменить до отправки.|Forma mahsulot va narxni yuboradi. Yuborishdan oldin hammasini o‘zgartirish mumkin.|The form sends the item and the price. All of it can be changed before sending.
+> 0 1 a id=15, цена=1|id=15, narx=1|id=15, price=1
+: И кто-нибудь изменит. Для сервера это такой же обычный текст.|Va kimdir o‘zgartiradi. Server uchun bu ham oddiy matn.|And someone will. To the server it is the same ordinary text.
+> 1 2 n цена товара 15?|15-mahsulot narxi?|price of item 15?
+: Правильный сервер берёт от покупателя только номер товара, а цену спрашивает у себя.|To‘g‘ri server xaridordan faqat mahsulot raqamini oladi, narxni esa o‘zidan so‘raydi.|A correct server takes only the item number from the buyer and asks itself for the price.
+> 2 1 d 900 000
+: В базе цену никто не трогал.|Bazadagi narxga hech kim tegmagan.|Nobody touched the price in the database.
+> 1 0 d к оплате 900 000|to‘lov 900 000|to pay 900,000
+: Проверка в браузере нужна для удобства, проверка на сервере для защиты.|Brauzerdagi tekshiruv qulaylik uchun, serverdagi tekshiruv himoya uchun.|A check in the browser is for convenience, a check on the server is for protection.
+@cry 3 Что лежит в базе вместо пароля|Bazada parol o‘rniga nima yotadi|What the database keeps instead of a password
+A man:Анна|Anna|Anna ; srv:Сайт|Sayt|Site ; db:База|Baza|Database ; bad:Вор|O‘g‘ri|Thief
+> 0 1 n пароль: olma2026|parol: olma2026|password: olma2026
+: Анна придумала пароль.|Anna parol o‘yladi.|Anna chose a password.
+> 1 1 n + соль x9Kq|+ tuz x9Kq|+ salt x9Kq
+= 1 Argon2id
+: Сайт добавляет случайную соль и долго перемешивает. Обратно это не развернуть.|Sayt tasodifiy tuz qo‘shadi va uzoq aralashtiradi. Buni orqaga qaytarib bo‘lmaydi.|The site adds random salt and mixes for a long time. It cannot be undone.
+> 1 2 d x9Kq : 8c1f…
+= 2 anna x9Kq 8c1f…
+: В базу кладут соль и отпечаток. Сам пароль не хранят нигде.|Bazaga tuz va izi qo‘yiladi. Parolning o‘zi hech qayerda saqlanmaydi.|The salt and the fingerprint go into the database. The password itself is kept nowhere.
+> 0 1 n olma2026
+: При входе сайт делает то же самое с введённым паролем и сравнивает отпечатки.|Kirishda sayt kiritilgan parol bilan xuddi shuni qiladi va izlarni solishtiradi.|At login the site does the same with the typed password and compares fingerprints.
+> 2 3 a база украдена|baza o‘g‘irlandi|database stolen
+= 3 8c1f… = ?
+: Вор получил отпечатки. Чтобы узнать пароль, надо перебирать слова, и каждая попытка медленная.|O‘g‘ri izlarni oldi. Parolni bilish uchun so‘zlarni birma-bir sinash kerak, har bir urinish esa sekin.|The thief has fingerprints. To learn a password he must try words one by one, and each try is slow.
+> 3 3 x длинный пароль не подобрать|uzun parolni topib bo‘lmaydi|a long password holds
+: Слово из словаря он всё же найдёт. Длинную фразу нет.|Lug‘atdagi so‘zni baribir topadi. Uzun iborani yo‘q.|He will still find a dictionary word. Not a long phrase.

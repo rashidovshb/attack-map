@@ -1,0 +1,10 @@
+Attack Map (Карта атаки)
+Copyright 2026 rashidovshb
+
+This product includes third-party parts under their own licenses:
+- three.js r147, MIT: lib/three.LICENSE.txt
+- Geist and Geist Mono fonts, SIL OFL 1.1: fonts/geist.LICENSE.txt
+- technique names and numbers from MITRE ATT&CK and D3FEND.
+  © 2026 The MITRE Corporation. This work is reproduced and distributed
+  with the permission of The MITRE Corporation.
+- risk names from the OWASP Top 10 lists, © OWASP Foundation, CC BY-SA 4.0

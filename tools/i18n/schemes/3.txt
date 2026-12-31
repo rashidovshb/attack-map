@@ -1,0 +1,280 @@
+@ast top Один счёт, три беды|Bitta hisob, uchta balo|One account, three troubles
+A man:Клиент|Mijoz|Client ; db:Счёт|Hisob|Account ; bad:Чужой|Begona|Attacker
+> 0 1 d сколько у меня?|menda qancha?|what is my balance?
+= 1 500 000
+: Обычный день. Счёт открывается, сумма верная, видит её только хозяин.|Oddiy kun. Hisob ochiladi, summa to‘g‘ri, uni faqat egasi ko‘radi.|An ordinary day. The account opens, the sum is right, only the owner sees it.
+> 2 1 a прочитал чужой счёт|birovning hisobini o‘qidi|read someone’s account
+= 2 знает: 500 000|biladi: 500 000|knows: 500,000
+: Сумма та же, но её увидел чужой. Нарушена конфиденциальность.|Summa o‘sha, lekin uni begona ko‘rdi. Maxfiylik buzildi.|The sum is the same, but a stranger saw it. Confidentiality is broken.
+> 2 1 a дописал ноль|bitta nol qo‘shdi|added a zero
+= 1 5 000 000
+: Счёт открывается, но врёт. Нарушена целостность. Её замечают позже всего.|Hisob ochiladi, lekin yolg‘on. Yaxlitlik buzildi. Buni eng kech sezishadi.|The account opens, but it lies. Integrity is broken. It is noticed last.
+> 0 1 x сколько у меня?|menda qancha?|what is my balance?
+= 1 не отвечает|javob bermaydi|not answering
+: Данные целы и секретны, но открыть их нельзя. Нарушена доступность.|Ma’lumot butun va maxfiy, lekin ochib bo‘lmaydi. Mavjudlik buzildi.|The data is intact and secret, but cannot be opened. Availability is broken.
+@net top Кадр едет через четыре устройства|Kadr to‘rtta qurilmadan o‘tadi|A frame crosses four devices
+A pc:Ноутбук|Noutbuk|Laptop ; sw:Коммутатор|Switch|Switch ; rt:Роутер|Router|Router ; fw:Экран|Ekran|Firewall ; srv:Сайт|Sayt|Site
+> 0 1 n кому: MAC роутера|kimga: router MAC|to: router’s MAC
+: Коммутатор читает только адрес MAC. Он знает, на каком порту сосед.|Switch faqat MAC manzilni o‘qiydi. U qo‘shni qaysi portda ekanini biladi.|The switch reads only the MAC address. It knows which port the neighbour is on.
+> 1 2 n кому: MAC роутера|kimga: router MAC|to: router’s MAC
+= 1 читает MAC|MAC o‘qiydi|reads MAC
+: Кадр пришёл на роутер. Он снимает кадр и смотрит глубже.|Kadr routerga keldi. U kadrni ochib, chuqurroq qaraydi.|The frame reaches the router. It takes the frame off and looks deeper.
+> 2 3 n кому: 203.0.113.9|kimga: 203.0.113.9|to: 203.0.113.9
+= 2 читает IP|IP o‘qiydi|reads IP
+: Роутер читает адрес IP и выбирает следующий шаг.|Router IP manzilni o‘qiydi va keyingi qadamni tanlaydi.|The router reads the IP address and picks the next step.
+> 3 4 d порт 443|port 443|port 443
+= 3 читает порт|portni o‘qiydi|reads the port
+: Экран смотрит ещё и на порт: сайт можно, остальное нельзя.|Ekran portga ham qaraydi: saytga mumkin, qolganiga yo‘q.|The firewall also looks at the port: the site is allowed, the rest is not.
+> 4 0 d страница|sahifa|page
+= 4 читает запрос|so‘rovni o‘qiydi|reads the request
+: Только сайт читает сам запрос. Каждое устройство видит свой слой, поэтому и защищают их по-разному.|So‘rovning o‘zini faqat sayt o‘qiydi. Har bir qurilma o‘z qatlamini ko‘radi, shuning uchun himoyasi ham har xil.|Only the site reads the request itself. Each device sees its own layer, so each is protected differently.
+@pro top Открыть сайт это четыре разговора|Sayt ochish bu to‘rtta suhbat|Opening a site is four conversations
+A pc:Вы|Siz|You ; srv:DNS ; srv:Сайт|Sayt|Site
+> 0 1 n DNS: shop.example ?
+: Сначала имя превращают в адрес.|Avval nom manzilga aylantiriladi.|First the name is turned into an address.
+> 1 0 d 203.0.113.9
+= 0 адрес есть|manzil bor|address ready
+: Протокол DNS, порт 53.|DNS protokoli, 53-port.|The DNS protocol, port 53.
+> 0 2 n TCP: SYN
+= 0 связь есть|aloqa bor|connected
+: Потом договариваются о связи. Протокол TCP.|Keyin aloqa haqida kelishiladi. TCP protokoli.|Then they agree on a connection. The TCP protocol.
+> 2 0 d TLS: сертификат|TLS: sertifikat|TLS: certificate
+= 0 замок закрыт|qulf yopiq|lock closed
+: Сайт доказывает, кто он, и разговор шифруют. Протокол TLS.|Sayt kimligini isbotlaydi va suhbat shifrlanadi. TLS protokoli.|The site proves who it is and the talk is encrypted. The TLS protocol.
+> 0 2 d HTTP: GET /
+= 2 200 OK
+: И только теперь браузер просит страницу. Каждый протокол можно подделать по-своему, поэтому изучают их по одному.|Va endigina brauzer sahifani so‘raydi. Har bir protokolni o‘ziga xos usulda soxtalashtirish mumkin, shuning uchun ular bittalab o‘rganiladi.|Only now does the browser ask for the page. Each protocol can be faked in its own way, so they are studied one by one.
+@vlan top Один коммутатор, две сети|Bitta switch, ikkita tarmoq|One switch, two networks
+A pc:Кадры|Kadrlar|HR ; pc:Кадры 2|Kadrlar 2|HR 2 ; sw:Коммутатор|Switch|Switch ; phone:Гость|Mehmon|Guest ; rt:Роутер|Router|Router
+> 0 2 n всем: кто здесь?|hammaga: kim bor?|to all: who is here?
+= 0 VLAN 10
+= 1 VLAN 10
+= 3 VLAN 40
+: Компьютер спрашивает всю сеть. Так делают постоянно.|Kompyuter butun tarmoqdan so‘raydi. Bu doim bo‘lib turadi.|The computer asks the whole network. This happens all the time.
+> 2 1 d кто здесь?|kim bor?|who is here?
+: Коммутатор отдаёт вопрос только портам той же VLAN.|Switch savolni faqat shu VLAN portlariga beradi.|The switch passes the question only to ports of the same VLAN.
+> 2 3 x кто здесь?|kim bor?|who is here?
+: Гость сидит в другой VLAN и ничего не слышит. Провод общий, сети разные.|Mehmon boshqa VLAN da va hech narsa eshitmaydi. Sim umumiy, tarmoqlar boshqa.|The guest is in another VLAN and hears nothing. The wire is shared, the networks are not.
+> 3 4 n хочу к серверам|serverlarga kirmoqchiman|I want the servers
+: Чтобы попасть в чужую сеть, надо пройти через роутер.|Boshqa tarmoqqa o‘tish uchun routerdan o‘tish kerak.|To get into another network you must go through the router.
+> 4 3 x гостям нельзя|mehmonlarga mumkin emas|not for guests
+= 4 правило|qoida|rule
+: А там стоит правило. VLAN делит, роутер решает, кому можно.|U yerda esa qoida turadi. VLAN ajratadi, router kimga mumkinligini hal qiladi.|And there is a rule there. The VLAN divides, the router decides who may pass.
+@bld top Что ставить и в каком порядке|Nimani qaysi tartibda qo‘yish|What to install and in what order
+A cloud:Интернет|Internet|Internet ; fw:Экран|Ekran|Firewall ; srv:Сайт|Sayt|Site ; sw:Ядро|Yadro|Core ; db:База|Baza|Database
+> 0 1 n провод провайдера|provayder simi|provider’s cable
+= 1 1-й|1-chi|1st
+: Первым на пути стоит экран. Ничего не подключают мимо него.|Yo‘lda birinchi ekran turadi. Hech narsa uni chetlab ulanmaydi.|The firewall is first on the way. Nothing is connected around it.
+> 1 2 d порт 443|port 443|port 443
+= 2 своя зона|o‘z zonasi|own zone
+: Сайт ставят в отдельную зону. Его видят все, поэтому рядом нет ничего ценного.|Sayt alohida zonaga qo‘yiladi. Uni hamma ko‘radi, shuning uchun yonida qimmatli narsa yo‘q.|The site goes into its own zone. Everyone sees it, so nothing valuable stands near.
+> 1 3 d внутрь по правилам|ichkariga qoida bilan|inside, by rules
+= 3 VLAN
+: За экраном главный коммутатор делит сеть на VLAN.|Ekran ortida asosiy switch tarmoqni VLAN larga ajratadi.|Behind the firewall the core switch splits the network into VLANs.
+> 0 4 x прямо к базе|to‘g‘ri bazaga|straight to the database
+: Прямой дороги из интернета к данным нет ни на одной схеме.|Hech bir sxemada internetdan ma’lumotga to‘g‘ri yo‘l yo‘q.|No drawing has a direct road from the internet to the data.
+> 3 4 d только программа|faqat dastur|the app only
+= 4 последняя|oxirgi|last
+: Базу подключают последней, когда правила уже работают.|Baza oxirida, qoidalar ishlagandan keyin ulanadi.|The database is connected last, when the rules already work.
+@fix top Искать по шагам, а не наугад|Tavakkal emas, qadamma-qadam qidirish|Search step by step, not by luck
+A pc:Человек|Odam|User ; sw:Коммутатор|Switch|Switch ; rt:Шлюз|Shlyuz|Gateway ; srv:DNS ; srv:Сайт|Sayt|Site
+> 0 1 d лампочка горит?|chiroq yonyaptimi?|is the light on?
+= 1 ✓
+: Начинают снизу: кабель и порт.|Pastdan boshlanadi: kabel va port.|Start from the bottom: the cable and the port.
+> 0 2 d ping 192.168.1.1
+= 2 ✓
+: Потом шлюз. Ответил, значит, своя сеть цела.|Keyin shlyuz. Javob berdi, demak o‘z tarmog‘i butun.|Then the gateway. It answers, so the local network is fine.
+> 0 4 d ping 203.0.113.9
+= 4 ✓
+: Потом внешний адрес. Дорога до сайта есть.|Keyin tashqi manzil. Saytgacha yo‘l bor.|Then an outside address. The road to the site exists.
+> 0 3 x nslookup shop.example
+= 3 молчит|jim|silent
+: А имя не находится. Виноват не сайт и не кабель, а DNS.|Nom esa topilmaydi. Aybdor sayt ham, kabel ham emas, DNS.|But the name is not found. Not the site and not the cable is to blame, but DNS.
+> 3 0 d служба запущена|xizmat ishga tushdi|service started
+= 3 ✓
+: Четыре проверки вместо часа догадок. Каждая отрезает половину причин.|Bir soat taxmin o‘rniga to‘rtta tekshiruv. Har biri sabablarning yarmini kesadi.|Four checks instead of an hour of guesses. Each cuts off half of the causes.
+@rsk top Откуда берётся риск|Xavf qayerdan keladi|Where risk comes from
+A bad:Угроза|Tahdid|Threat ; fw:Слабое место|Zaif joy|Weak spot ; db:Актив|Aktiv|Asset ; man:Компания|Kompaniya|Company
+> 0 1 a ищет дверь|eshik qidiryapti|looks for a door
+: Угроза есть всегда. Сама по себе она ещё не риск.|Tahdid doim bor. O‘zi hali xavf emas.|A threat is always there. By itself it is not a risk yet.
+> 1 2 a старая программа|eski dastur|old software
+= 1 открыто|ochiq|open
+: Угроза нашла слабое место. Теперь есть дорога к ценному.|Tahdid zaif joyni topdi. Endi qimmatli narsaga yo‘l bor.|The threat found a weak spot. Now there is a road to something valuable.
+> 2 3 a простой 3 дня|3 kun to‘xtash|3 days of downtime
+= 3 минус 240 млн|minus 240 mln|minus 240m
+: Ущерб считают в деньгах и днях. Вероятность и ущерб вместе и дают риск.|Zarar pul va kunlarda hisoblanadi. Ehtimol va zarar birga xavfni beradi.|Damage is counted in money and days. Likelihood and damage together make the risk.
+> 3 1 d обновить|yangilash|update
+= 1 закрыто|yopiq|closed
+: Угрозу убрать нельзя, актив отдать нельзя. Лечат обычно слабое место.|Tahdidni yo‘qotib bo‘lmaydi, aktivdan voz kechib bo‘lmaydi. Odatda zaif joy davolanadi.|You cannot remove the threat or give up the asset. Usually the weak spot is what you fix.
+> 0 1 x ищет дверь|eshik qidiryapti|looks for a door
+: Тот же злоумышленник, та же компания. Риск стал меньше.|O‘sha yovuz niyatli, o‘sha kompaniya. Xavf kamaydi.|The same attacker, the same company. The risk is smaller.
+@att top Атака это цепочка, рвётся любое звено|Hujum bu zanjir, istalgan halqasi uziladi|An attack is a chain, any link can break
+A bad:Чужой|Begona|Attacker ; phone:Письмо|Xat|Email ; pc:Ноутбук|Noutbuk|Laptop ; srv:Домен|Domen|Domain ; db:Данные|Ma’lumot|Data
+> 0 1 a «счёт на оплату»|«to‘lov uchun hisob»|“invoice to pay”
+: Почти всегда начинают с письма.|Deyarli doim xatdan boshlanadi.|It almost always starts with an email.
+> 1 2 a вложение открыто|ilova ochildi|attachment opened
+= 2 заражён|zararlangan|infected
+: Один человек нажал. Чужой внутри.|Bir odam bosdi. Begona ichkarida.|One person clicked. The stranger is inside.
+> 2 3 a ищет права|huquq qidiryapti|looking for rights
+= 3 захвачен|egallangan|captured
+: С ноутбука он идёт за правами администратора.|Noutbukdan u administrator huquqiga boradi.|From the laptop he goes for administrator rights.
+> 3 4 a всё открыто|hammasi ochiq|everything is open
+= 4 украдены|o‘g‘irlandi|stolen
+: Дальше данные. Но на каждом шаге его можно было остановить.|Keyin ma’lumot. Lekin har qadamda uni to‘xtatish mumkin edi.|Then the data. But he could have been stopped at every step.
+> 2 3 x второй фактор|ikkinchi omil|second factor
+= 3 цел|butun|safe
+= 4 целы|butun|safe
+: Тот же ноутбук, но украденного пароля мало. Цепочка порвалась на третьем звене, и данные целы.|O‘sha noutbuk, lekin o‘g‘irlangan parol yetmaydi. Zanjir uchinchi halqada uzildi, ma’lumot butun.|The same laptop, but a stolen password is not enough. The chain broke at the third link, and the data is safe.
+@inv top Собрать историю из обрывков|Voqeani parchalardan yig‘ish|Piecing the story together
+A phone:Почта|Pochta|Mail ; pc:Ноутбук|Noutbuk|Laptop ; fw:Экран|Ekran|Firewall ; man:Аналитик|Tahlilchi|Analyst
+> 2 3 a 03:12, 2 ГБ наружу|03:12, 2 GB tashqariga|03:12, 2 GB out
+= 3 когда? 03:12|qachon? 03:12|when? 03:12
+: Всё начинается с одной странной строки.|Hammasi bitta g‘alati qatordan boshlanadi.|It all starts with one odd line.
+> 3 1 n кто работал в 03:12?|03:12 da kim ishladi?|who was working at 03:12?
+: От неё идут назад по времени: с какого узла ушли данные.|Undan vaqt bo‘yicha orqaga yuriladi: ma’lumot qaysi tugundan ketgan.|From it you go back in time: which node the data left.
+> 1 3 a 14:05, запуск из вложения|14:05, ilovadan ishga tushdi|14:05, run from an attachment
+= 3 откуда? ноутбук|qayerdan? noutbuk|where from? laptop
+: Журнал ноутбука показывает запуск за тринадцать часов до утечки.|Noutbuk jurnali sizishdan o‘n uch soat oldingi ishga tushirishni ko‘rsatadi.|The laptop’s log shows a start thirteen hours before the leak.
+> 3 0 n что пришло до 14:05?|14:05 gacha nima keldi?|what came before 14:05?
+: Ещё шаг назад: откуда взялось вложение.|Yana bir qadam orqaga: ilova qayerdan kelgan.|One more step back: where the attachment came from.
+> 0 3 d 13:58, письмо «счёт»|13:58, «hisob» xati|13:58, email “invoice”
+= 3 как? письмо|qanday? xat|how? email
+: История собрана: письмо, запуск, утечка. Три журнала по отдельности не сказали бы ничего.|Voqea yig‘ildi: xat, ishga tushirish, sizish. Uchta jurnal alohida hech narsa demasdi.|The story is complete: email, start, leak. Three logs apart would have said nothing.
+@ops 2 Изменение, которое можно вернуть|Orqaga qaytarish mumkin bo‘lgan o‘zgarish|A change you can undo
+A man:Вы|Siz|You ; disk:Копия настроек|Sozlama nusxasi|Config backup ; sw:Один|Bitta|One ; sw:Остальные|Qolganlari|The rest
+> 2 1 d сохранить как есть|borini saqlash|save as is
+= 1 вчера ✓|kecha ✓|yesterday ✓
+: Сначала копия того, что работает.|Avval ishlab turganining nusxasi.|First a copy of what works.
+> 0 2 n новая настройка|yangi sozlama|new setting
+= 2 новая|yangi|new
+: Меняют на одном устройстве, в тихое время.|Bitta qurilmada, sokin vaqtda o‘zgartiriladi.|Change one device, at a quiet time.
+> 2 0 x телефоны молчат|telefonlar jim|phones are dead
+= 2 сбой|nosozlik|failure
+: Что-то сломалось. Но только на одном.|Nimadir buzildi. Lekin faqat bittasida.|Something broke. But only on one.
+> 1 2 d вернуть назад|orqaga qaytarish|roll back
+= 2 работает|ishlayapti|working
+: Две минуты, и всё как было. Без копии это была бы ночь.|Ikki daqiqa, va hammasi avvalgidek. Nusxasiz bu butun tun bo‘lardi.|Two minutes and all is as before. Without the copy it would be a whole night.
+> 0 3 d исправлено, теперь всем|tuzatildi, endi hammasiga|fixed, now everywhere
+= 3 новая|yangi|new
+: Поправили, проверили снова и только потом раздали остальным.|Tuzatildi, yana tekshirildi va shundan keyin qolganlariga tarqatildi.|Fixed, tested again, and only then given to the rest.
+@wsc 0 Робот перебирает двери|Robot eshiklarni saralaydi|A bot tries the doors
+A bad:Робот|Robot|Bot ; srv:Сайт|Sayt|Site ; disk:Журнал|Jurnal|Log
+> 0 1 a GET /backup.zip
+: Роботу всё равно, чей это сайт. Он просит одно и то же у всех.|Robotga sayt kimniki ekani farqsiz. U hammadan bir narsani so‘raydi.|The bot does not care whose site it is. It asks everyone for the same.
+> 1 0 x 404
+= 2 404
+: Файла нет. Это хороший ответ.|Fayl yo‘q. Bu yaxshi javob.|There is no such file. That is a good answer.
+> 0 1 a GET /.git/config
+: Следующая попытка через полсекунды.|Keyingi urinish yarim soniyadan keyin.|The next try comes half a second later.
+> 1 0 a 200 OK
+= 2 200 !
+: А вот это беда: папку забыли закрыть, и код сайта ушёл.|Bu esa balo: papkani yopish unutilgan, sayt kodi ketdi.|And this is trouble: the folder was left open, and the site’s code is gone.
+> 1 2 d location ~ /\. { deny all; }
+= 2 403
+: Одна строка закрывает все скрытые папки. Исключение делают для /.well-known, он нужен сертификату.|Bitta qator hamma yashirin papkalarni yopadi. /.well-known uchun istisno qilinadi, u sertifikatga kerak.|One line closes all hidden folders. An exception is made for /.well-known, the certificate needs it.
+@cts 1 Как коробка становится дверью|Quti qanday eshikka aylanadi|How a box becomes a door
+A bad:Чужой|Begona|Attacker ; box:Сайт|Sayt|Website ; srv:Хозяин|Asosiy server|Host ; box:Соседи|Qo‘shnilar|Neighbours
+> 0 1 a ошибка в программе|dasturdagi xato|a bug in the program
+= 1 взломан|buzilgan|broken into
+: Чужой попал внутрь контейнера. Такое бывает.|Begona konteyner ichiga kirdi. Bunday bo‘ladi.|The attacker got inside a container. It happens.
+> 1 2 x стена держит|devor ushlab turibdi|the wall holds
+: Если запуск обычный, дальше стены он не выйдет.|Oddiy ishga tushirilgan bo‘lsa, devordan nariga chiqolmaydi.|If it was started normally, he gets no further than the wall.
+> 1 2 a docker.sock внутри|ichida docker.sock|docker.sock inside
+= 2 открыт|ochiq|open
+: Но кто-то для удобства дал контейнеру управление Docker. Это ключ от всего здания.|Lekin kimdir qulaylik uchun konteynerga Docker boshqaruvini berdi. Bu butun binoning kaliti.|But someone gave the container control of Docker for convenience. That is the key to the whole building.
+> 2 3 a все остальные|qolgan hammasi|all the others
+= 3 взломаны|buzilgan|broken into
+: Через хозяина открыты все соседи.|Asosiy server orqali hamma qo‘shnilar ochiq.|Through the host all neighbours are open.
+> 1 2 x USER app, без sock|USER app, sock siz|USER app, no sock
+= 2 закрыт|yopiq|closed
+= 3 целы|butun|safe
+: Уберите эту строку и запускайте не от root. Взломана одна коробка, а не сервер.|Shu qatorni olib tashlang va root nomidan ishga tushirmang. Server emas, bitta quti buzildi.|Remove that line and do not run as root. One box is broken into, not the server.
+@law 5 Кому звонить и что хранить|Kimga qo‘ng‘iroq qilish va nimani saqlash|Whom to call and what to keep
+A man:Вы|Siz|You ; disk:Следы|Izlar|Traces ; man:Директор|Direktor|Director ; man:Юрист|Yurist|Lawyer ; man:Клиенты|Mijozlar|Clients
+> 0 1 d копия журналов|jurnallar nusxasi|copy of the logs
+= 1 сохранены|saqlangan|kept
+: Сначала сохраняют следы. Без них не разобраться, и юристу они тоже нужны.|Avval izlar saqlanadi. Ularsiz tushunib bo‘lmaydi, yuristga ham ular kerak.|First the traces are kept. Nothing can be worked out without them, and the lawyer needs them too.
+> 0 2 n что случилось, что делаем|nima bo‘ldi, nima qilyapmiz|what happened, what we do
+: Потом говорят руководителю. Решения о людях и деньгах принимает он.|Keyin rahbarga aytiladi. Odamlar va pul haqida u qaror qiladi.|Then the director is told. Decisions about people and money are his.
+> 0 3 d сообщение об инциденте|hodisa haqida xabar|incident report
+= 3 контакт из плана|rejadagi aloqa|contact from the plan
+: Юрист подскажет, кому и когда сообщить. Его номер записан в плане заранее.|Yurist kimga va qachon xabar berishni aytadi. Uning raqami rejaga oldindan yozilgan.|The lawyer says whom to tell and when. The number is in the plan beforehand.
+> 0 4 n что утекло и что делать вам|nima sizdi va siz nima qilishingiz kerak|what leaked and what you should do
+: Если пострадали люди, им говорят прямо: что утекло и что им сделать.|Odamlar zarar ko‘rgan bo‘lsa, ularga ochiq aytiladi: nima sizdi va ular nima qilishi kerak.|If people were hurt, they are told directly: what leaked and what they should do.
+@job 0 Девяносто дней по порядку|To‘qson kun tartib bilan|Ninety days in order
+A man:Вы|Siz|You ; disk:Список|Ro‘yxat|List ; fw:Двери|Eshiklar|Doors ; box:Журналы|Jurnallar|Logs ; man:Директор|Direktor|Director
+> 0 1 n что у нас есть?|bizda nima bor?|what do we have?
+= 1 неделя 1|1-hafta|week 1
+: Нельзя защитить то, о чём не знаешь. Первая неделя это список.|Bilmagan narsani himoya qilib bo‘lmaydi. Birinchi hafta bu ro‘yxat.|You cannot protect what you do not know about. The first week is a list.
+> 0 2 d MFA, копии, обновления|MFA, nusxa, yangilanish|MFA, backups, updates
+= 2 месяц 1|1-oy|month 1
+: Потом самые частые двери. Это дёшево и закрывает большую часть бед.|Keyin eng ko‘p ishlatiladigan eshiklar. Bu arzon va balolarning katta qismini yopadi.|Then the most used doors. It is cheap and stops most of the trouble.
+> 0 3 d всё в одно место|hammasi bir joyga|all in one place
+= 3 месяц 2|2-oy|month 2
+: На второй месяц вы начинаете видеть, что происходит.|Ikkinchi oyda nima bo‘layotganini ko‘ra boshlaysiz.|In the second month you start to see what is going on.
+> 0 4 d было, стало, что дальше|edi, bo‘ldi, keyin nima|before, after, what next
+= 4 месяц 3|3-oy|month 3
+: На третий показываете разницу в цифрах. С этого дня вам верят.|Uchinchi oyda farqni raqamda ko‘rsatasiz. Shu kundan sizga ishonishadi.|In the third you show the difference in figures. From that day people trust you.
+@fnd 0 Каждый шаг сужает круг|Har qadam doirani toraytiradi|Every step narrows the circle
+A disk:Договор|Shartnoma|Contract ; pc:Узлы|Tugunlar|Hosts ; srv:Службы|Xizmatlar|Services ; box:Подозрения|Gumonlar|Suspects ; man:Отчёт|Hisobot|Report
+> 0 1 d 10.20.0.0/24
+= 0 254 адреса|254 manzil|254 addresses
+: Сначала границы: где можно искать.|Avval chegara: qayerda qidirish mumkin.|First the limits: where you may look.
+> 1 2 n кто отвечает?|kim javob beradi?|who answers?
+= 1 живых 6|tirigi 6|6 alive
+: Из двухсот адресов отвечают шесть.|Ikki yuz manzildan oltitasi javob beradi.|Of two hundred addresses six answer.
+> 2 3 n что и какой версии?|nima va qaysi versiya?|what and which version?
+= 2 служб 12|xizmat 12|12 services
+: На них двенадцать программ. У каждой есть версия.|Ularda o‘n ikkita dastur. Har birining versiyasi bor.|They run twelve programs. Each has a version.
+> 3 4 a проверить мягко|yumshoq tekshirish|check gently
+= 3 опасных 5|xavfli 5|5 dangerous
+: Пять похожи на опасные. Каждую подтверждают, ничего не меняя.|Beshtasi xavfliga o‘xshaydi. Har biri hech narsani o‘zgartirmasdan tasdiqlanadi.|Five look dangerous. Each is confirmed without changing anything.
+> 4 0 d находки и что делать|topilmalar va nima qilish|findings and what to do
+= 4 5 находок|5 ta topilma|5 findings
+: Заказчик получает пять строк вместо двухсот. В этом и работа.|Buyurtmachi ikki yuz o‘rniga beshta qator oladi. Ish shundan iborat.|The client gets five lines instead of two hundred. That is the job.
+@rpt 4 Находка живёт до повторной проверки|Topilma qayta tekshiruvgacha yashaydi|A finding lives until the retest
+A man:Пентестер|Pentester|Pentester ; disk:Отчёт|Hisobot|Report ; man:Админ|Admin|Admin ; srv:Сервер|Server|Server
+> 0 1 d зашифрован|shifrlangan|encrypted
+= 1 5 дыр|5 teshik|5 holes
+: Отчёт это карта слабых мест. Его шлют зашифрованным.|Hisobot bu zaif joylar xaritasi. U shifrlab yuboriladi.|The report is a map of weak spots. It is sent encrypted.
+> 1 2 n что, где, как закрыть|nima, qayerda, qanday yopish|what, where, how to close
+: Админ получает не страшилки, а список дел.|Admin qo‘rqinchli gap emas, ishlar ro‘yxatini oladi.|The admin gets a to-do list, not scary stories.
+> 2 3 d исправляю|tuzatyapman|fixing
+= 3 закрыто 5?|5 tasi yopildi?|5 closed?
+: Через неделю всё закрыто. По словам админа.|Bir haftadan keyin hammasi yopildi. Adminning aytishicha.|A week later all is closed. So the admin says.
+> 0 3 a проверяю снова|qayta tekshiraman|checking again
+= 3 закрыто 4|4 tasi yopildi|4 closed
+: Повторная проверка находит одну незакрытую. Так бывает почти всегда.|Qayta tekshiruv bitta yopilmaganini topadi. Deyarli doim shunday bo‘ladi.|The retest finds one still open. It is almost always so.
+> 2 3 d последняя|oxirgisi|the last one
+= 3 закрыто 5 ✓|5 tasi yopildi ✓|5 closed ✓
+= 1 проверено|tekshirildi|verified
+: Теперь правда всё. Без второй проверки вы бы об этом не узнали.|Endi rostdan hammasi. Ikkinchi tekshiruvsiz buni bilmasdingiz.|Now it is really done. Without the second check you would not know.
+@aud 1 Как должно быть и как есть|Qanday bo‘lishi kerak va qanday|How it should be and how it is
+A disk:Правило|Qoida|Rule ; man:Аудитор|Auditor|Auditor ; srv:Жизнь|Hayot|Reality ; disk:Вывод|Xulosa|Conclusion
+> 0 1 n ушёл человек: запись закрыть за день|odam ketdi: hisob bir kunda yopiladi|a person leaves: close the account in a day
+= 1 критерий|mezon|criterion
+: Сначала находят, как должно быть. Это критерий.|Avval qanday bo‘lishi kerakligi topiladi. Bu mezon.|First you find how it should be. That is the criterion.
+> 1 2 n покажите десять уволенных|o‘nta ketganni ko‘rsating|show me ten who left
+: Потом смотрят на жизнь, а не на слова.|Keyin gapga emas, hayotga qaraladi.|Then you look at reality, not at words.
+> 2 1 a у двоих запись открыта|ikkitasida hisob ochiq|two accounts still open
+= 1 факт: 8 из 10|dalil: 10 dan 8|fact: 8 of 10
+: Это факт, и у него есть доказательство: выписка из домена.|Bu dalil, uning isboti bor: domendan ko‘chirma.|That is a fact with evidence: an export from the domain.
+> 1 3 x не совпало|mos kelmadi|no match
+= 3 несоответствие|nomuvofiqlik|nonconformity
+: Критерий и факт не сошлись. Это и есть вывод, без обид и без мнений.|Mezon va dalil mos kelmadi. Xulosa shu, ranjishsiz va shaxsiy fikrsiz.|Criterion and fact do not match. That is the conclusion, with no offence and no opinions.
+> 3 2 d закрывать автоматически|avtomatik yopish|close automatically
+= 2 10 из 10|10 dan 10|10 of 10
+: Чинят причину: кадры и домен связали, и запись закрывается сама.|Sabab tuzatiladi: kadrlar va domen bog‘landi, hisob o‘zi yopiladi.|The cause is fixed: HR and the domain are linked, and the account closes by itself.
+@bin 2 Имя говорит одно, байты другое|Nomi bir narsa deydi, baytlar boshqa|The name says one thing, the bytes another
+A phone:Письмо|Xat|Email ; box:Файл|Fayl|File ; man:Вы|Siz|You
+> 0 1 n chek.pdf.exe
+= 1 значок PDF|PDF belgisi|PDF icon
+: Пришёл «счёт». Windows прячет последнее .exe, и видно только chek.pdf.|«Hisob» keldi. Windows oxirgi .exe ni yashiradi, faqat chek.pdf ko‘rinadi.|An “invoice” arrived. Windows hides the last .exe, and you see only chek.pdf.
+> 2 1 n покажи первые байты|birinchi baytlarni ko‘rsat|show the first bytes
+: Не открываем, а спрашиваем у самого файла.|Ochmaymiz, faylning o‘zidan so‘raymiz.|We do not open it, we ask the file itself.
+> 1 2 a 4D 5A
+= 1 MZ = программа|MZ = dastur|MZ = program
+: MZ это программа Windows. Документ PDF начался бы с букв %PDF.|MZ bu Windows dasturi. PDF hujjat %PDF harflari bilan boshlanardi.|MZ is a Windows program. A PDF document would start with %PDF.
+> 2 1 x не запускать|ishga tushirmaslik|do not run
+= 2 пишу в ИБ|xavfsizlikka yozaman|tell security
+: Имя и значок рисует отправитель. Байты он подделать не может, иначе программа не запустится.|Nom va belgini yuboruvchi chizadi. Baytlarni soxtalashtira olmaydi, aks holda dastur ishlamaydi.|The sender paints the name and the icon. He cannot fake the bytes, or the program would not run.

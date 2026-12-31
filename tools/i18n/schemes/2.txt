@@ -1,0 +1,297 @@
+@crt 0 Подпись: закрыть своим, открыть общим|Imzo: o‘ziniki bilan yopish, umumiysi bilan ochish|A signature: close with yours, open with the public one
+A man:Директор|Direktor|Director ; box:Документ|Hujjat|Document ; man:Банк|Bank|Bank ; bad:Мошенник|Firibgar|Fraudster
+> 0 1 n закрытый ключ|yopiq kalit|private key
+= 0 ключ только у него|kalit faqat unda|only he has the key
+: Из документа считают отпечаток и закрывают его закрытым ключом. Это и есть подпись.|Hujjatdan iz hisoblanadi va yopiq kalit bilan yopiladi. Imzo shu.|A fingerprint of the document is made and closed with the private key. That is the signature.
+> 1 2 n документ + подпись|hujjat + imzo|document + signature
+= 1 сумма 5 млн|summa 5 mln|amount 5m
+: Документ не зашифрован. Его может прочитать любой.|Hujjat shifrlanmagan. Uni istagan odam o‘qiy oladi.|The document is not encrypted. Anyone can read it.
+> 2 2 d открытый ключ: сошлось|ochiq kalit: mos keldi|public key: match
+: Банк открывает подпись открытым ключом и сравнивает отпечатки. Подписал именно директор.|Bank imzoni ochiq kalit bilan ochadi va izlarni solishtiradi. Aynan direktor imzolagan.|The bank opens the signature with the public key and compares fingerprints. It was the director who signed.
+> 3 1 a сумма 50 млн|summa 50 mln|amount 50m
+= 1 сумма 50 млн|summa 50 mln|amount 50m
+: Мошенник дописал один ноль по дороге.|Firibgar yo‘lda bitta nol qo‘shdi.|The fraudster added one zero on the way.
+> 1 2 x отпечаток другой|iz boshqa|fingerprint differs
+: Подпись больше не сходится. Новую он не сделает: нет закрытого ключа.|Imzo endi mos kelmaydi. Yangisini qila olmaydi: yopiq kaliti yo‘q.|The signature no longer matches. He cannot make a new one: he has no private key.
+@crt 2 Как браузер проверяет сайт|Brauzer saytni qanday tekshiradi|How the browser checks a site
+A pc:Браузер|Brauzer|Browser ; srv:Сайт|Sayt|Site ; srv:Центр УЦ|Sertifikat markazi|Authority ; bad:Подделка|Soxta sayt|Fake site
+> 1 2 n мой открытый ключ|mening ochiq kalitim|my public key
+: Заранее: сайт доказывает центру, что имя принадлежит ему.|Oldindan: sayt markazga nom o‘ziniki ekanini isbotlaydi.|In advance: the site proves to the authority that the name is its own.
+> 2 1 d сертификат + подпись|sertifikat + imzo|certificate + signature
+= 1 shop.example, до марта|shop.example, martgacha|shop.example, until March
+: Центр подписывает сертификат: это имя и этот ключ связаны.|Markaz sertifikatni imzolaydi: bu nom va bu kalit bog‘langan.|The authority signs the certificate: this name and this key belong together.
+> 0 1 n ClientHello: shop.example
+: Вы открываете сайт.|Siz saytni ochasiz.|You open the site.
+> 1 0 d сертификат|sertifikat|certificate
+= 0 имя ✓ срок ✓ центр ✓|nom ✓ muddat ✓ markaz ✓|name ✓ date ✓ issuer ✓
+: Браузер проверяет три вещи: имя, срок и подпись центра, которому он доверяет.|Brauzer uch narsani tekshiradi: nom, muddat va o‘zi ishonadigan markaz imzosi.|The browser checks three things: the name, the date and the signature of an authority it trusts.
+> 0 1 d •••••• TLS
+: Сошлось. Дальше всё шифруется.|Mos keldi. Endi hammasi shifrlanadi.|All match. Everything after this is encrypted.
+> 3 0 x сертификат на другое имя|boshqa nomga sertifikat|certificate for another name
+: Подделка не может показать сертификат на чужое имя. Браузер ругается, и продолжать нельзя.|Soxta sayt birovning nomiga sertifikat ko‘rsata olmaydi. Brauzer ogohlantiradi, davom etmang.|A fake cannot show a certificate for someone else’s name. The browser warns you, and you must not go on.
+@wir 2 Рукопожатие TCP|TCP qo‘l siqishi|The TCP handshake
+A pc:Клиент|Mijoz|Client ; srv:Сервер :443|Server :443|Server :443 ; bad:Сканер|Skaner|Scanner
+> 0 1 n SYN
+: «Хочу поговорить».|«Gaplashmoqchiman».|“I want to talk.”
+> 1 0 n SYN, ACK
+= 1 жду ответа|javob kutyapman|waiting
+: «Слышу вас, я готов». Сервер запоминает разговор.|«Eshityapman, tayyorman». Server suhbatni eslab qoladi.|“I hear you, I am ready.” The server remembers the conversation.
+> 0 1 d ACK
+= 1 связь есть|aloqa bor|connected
+: «Договорились». Только теперь идут данные.|«Kelishdik». Endi ma’lumot boradi.|“Agreed.” Only now does data flow.
+> 2 1 a SYN :22, :23, :3389 …
+: В журнале видно другое: сотни SYN на разные порты и ни одного разговора. Так выглядит разведка.|Jurnalda boshqa narsa ko‘rinadi: turli portlarga yuzlab SYN va bitta ham suhbat yo‘q. Razvedka shunday ko‘rinadi.|The log shows something else: hundreds of SYNs to different ports and no conversation. That is what scouting looks like.
+> 1 2 x RST
+: Закрытый порт отвечает RST. Порт за экраном просто молчит.|Yopiq port RST deb javob beradi. Ekran ortidagi port jim turadi.|A closed port answers RST. A port behind a firewall just stays silent.
+@ad 0 Один вход на всю сеть|Butun tarmoqqa bitta kirish|One login for the whole network
+A pc:Анна|Anna|Anna ; srv:DC ; srv:Файлы|Fayllar|Files
+> 0 1 n я Анна, вот доказательство|men Annaman, mana isbot|I am Anna, here is proof
+: Утром Анна вводит пароль. Сам пароль по сети не идёт, идёт доказательство, что она его знает.|Ertalab Anna parol kiritadi. Parolning o‘zi tarmoqdan o‘tmaydi, uni bilishining isboti o‘tadi.|In the morning Anna types her password. The password itself does not cross the network, proof that she knows it does.
+> 1 0 d пропуск на день (TGT)|kunlik ruxsatnoma (TGT)|day pass (TGT)
+= 0 TGT
+: Домен выдаёт пропуск на рабочий день.|Domen ish kuniga ruxsatnoma beradi.|The domain issues a pass for the working day.
+> 0 1 n нужны файлы, вот пропуск|fayllar kerak, mana ruxsatnoma|I need files, here is my pass
+: Анна открывает папку. Пароль больше не спрашивают.|Anna papkani ochadi. Parol endi so‘ralmaydi.|Anna opens a folder. No one asks for the password again.
+> 1 0 d билет для «Файлы»|«Fayllar» uchun chipta|ticket for “Files”
+= 0 TGT + билет|TGT + chipta|TGT + ticket
+: Домен даёт билет только на один сервер. В нём записаны группы Анны.|Domen faqat bitta serverga chipta beradi. Unda Annaning guruhlari yozilgan.|The domain gives a ticket for one server only. Anna’s groups are written in it.
+> 0 2 d билет|chipta|ticket
+= 2 группа Бухгалтерия ✓|Buxgalteriya guruhi ✓|group Accounting ✓
+: Сервер верит билету домена и смотрит на группы. Кто захватил домен, тот сам печатает билеты. Поэтому DC берегут больше всего.|Server domen chiptasiga ishonadi va guruhlarga qaraydi. Kim domenni egallasa, chiptalarni o‘zi chiqaradi. Shuning uchun DC eng ko‘p himoyalanadi.|The server trusts the domain’s ticket and looks at the groups. Whoever takes the domain prints tickets himself. That is why the DC is guarded most of all.
+@acc 0 Пароль украден, а войти нельзя|Parol o‘g‘irlandi, lekin kirib bo‘lmaydi|The password is stolen, yet there is no way in
+A bad:Чужой|Begona|Attacker ; srv:Сайт банка|Bank sayti|Bank site ; phone:Телефон Анны|Annaning telefoni|Anna’s phone
+> 0 1 a логин и пароль Анны|Annaning login va paroli|Anna’s login and password
+: Пароль утёк с другого сайта. Он верный.|Parol boshqa saytdan sizib chiqqan. U to‘g‘ri.|The password leaked from another site. It is correct.
+> 1 2 n это вы входите?|bu siz kiryapsizmi?|is it you logging in?
+= 1 1 из 2 ✓|2 dan 1 ✓|1 of 2 ✓
+: Первого доказательства мало. Сайт спрашивает второе, у телефона.|Birinchi isbot yetarli emas. Sayt ikkinchisini telefondan so‘raydi.|One proof is not enough. The site asks the phone for the second.
+> 2 1 x нет, не я|yo‘q, men emas|no, not me
+= 2 Анна спит|Anna uxlayapti|Anna is asleep
+: Анна никуда не входила и отказывает. Нажмёт «да» от усталости, и защиты нет.|Anna hech qayerga kirmagan va rad etadi. Charchab «ha» bossa, himoya yo‘q.|Anna was not logging in and refuses. If she taps “yes” out of tiredness, the defence is gone.
+> 1 0 x вход закрыт|kirish yopiq|access denied
+= 1 смените пароль|parolni almashtiring|change the password
+: Чужой остался снаружи. А Анна узнала, что пароль пора менять. Надёжнее всего ключ passkey: его нельзя выманить.|Begona tashqarida qoldi. Anna esa parolni almashtirish kerakligini bildi. Eng ishonchlisi passkey kaliti: uni aldab olib bo‘lmaydi.|The stranger stays outside. And Anna learns it is time to change the password. A passkey is the safest: it cannot be tricked out of you.
+@hrd 3 Зачем три копии|Nega uchta nusxa|Why three copies
+A srv:Сервер|Server|Server ; disk:Копия рядом|Yonidagi nusxa|Copy nearby ; cloud:Другой офис|Boshqa ofis|Another office ; box:Вне сети|Tarmoqdan tashqari|Offline
+> 0 1 d копия|nusxa|copy
+= 1 02:00 ✓
+: Ночью делают копию на соседнее хранилище. Из неё восстановиться быстрее всего.|Tunda yondagi xotiraga nusxa olinadi. Undan tiklash eng tez.|At night a copy goes to the storage next door. It is the fastest to restore from.
+> 1 2 d копия|nusxa|copy
+= 2 03:00 ✓
+: Вторая уходит в другое здание. На случай пожара и потопа.|Ikkinchisi boshqa binoga ketadi. Yong‘in va suv toshqini holatiga.|The second goes to another building. In case of fire or flood.
+> 1 3 d копия|nusxa|copy
+= 3 диск отключён|disk uzilgan|disk unplugged
+: Третью записывают и отключают от сети.|Uchinchisi yoziladi va tarmoqdan uziladi.|The third is written and unplugged from the network.
+> 0 1 a шифровальщик|shifrlovchi virus|ransomware
+= 0 зашифрован|buzilgan|encrypted
+= 1 зашифрован|buzilgan|encrypted
+: Пришёл шифровальщик. Он портит всё, до чего дотянется по сети, и копию рядом тоже.|Shifrlovchi virus keldi. U tarmoq orqali yetgan hamma narsani, yonidagi nusxani ham buzadi.|Ransomware arrives. It spoils all it can reach over the network, the copy nearby too.
+> 1 3 x не достать|yetib bo‘lmaydi|out of reach
+: До отключённого диска дороги нет.|Uzilgan diskka yo‘l yo‘q.|There is no road to an unplugged disk.
+> 3 0 d восстановление|tiklash|restore
+= 0 работает|ishlayapti|running
+: Компания восстановилась сама и не платит. Но только если копию хоть раз проверяли.|Kompaniya o‘zi tiklandi va pul to‘lamaydi. Lekin nusxa kamida bir marta tekshirilgan bo‘lsa.|The company recovered on its own and pays nothing. But only if the copy was tested at least once.
+@pen 3 Граница работы|Ish chegarasi|The edge of the job
+A man:Пентестер|Pentester|Pentester ; srv:Сайт|Sayt|Site ; srv:API ; cloud:Платёжный сервис|To‘lov xizmati|Payment service
+> 0 1 d проверка|tekshiruv|test
+= 1 в договоре ✓|ruxsat bor ✓|in contract ✓
+: Сайт записан в разрешении. Его можно проверять.|Sayt ruxsatnomada yozilgan. Uni tekshirish mumkin.|The site is in the permission. It may be tested.
+> 0 2 d проверка|tekshiruv|test
+= 2 в договоре ✓|ruxsat bor ✓|in contract ✓
+: И это имя тоже.|Bu nom ham.|And this name too.
+> 2 3 n платёж|to‘lov|payment
+= 3 хозяин другой|egasi boshqa|another owner
+: Сайт пользуется чужим сервисом оплаты.|Sayt birovning to‘lov xizmatidan foydalanadi.|The site uses someone else’s payment service.
+> 0 3 x стоп|to‘xtang|stop
+: Его хозяин ничего не разрешал. Проверка здесь стала бы взломом, даже если заказчик согласен.|Uning egasi hech narsaga ruxsat bermagan. Buyurtmachi rozi bo‘lsa ham, bu yerdagi tekshiruv buzib kirish bo‘ladi.|Its owner allowed nothing. A test here would be a break-in, even if the client agrees.
+@beh 0 Комната для подозрительных файлов|Shubhali fayllar xonasi|A room for suspicious files
+A box:Файл|Fayl|File ; srv:Песочница|Sinov xonasi|Sandbox ; cloud:Ложный интернет|Soxta internet|Fake internet ; fw:Экран|Ekran|Firewall
+> 0 1 n запуск|ishga tushirish|run
+= 1 отдельная машина|alohida mashina|separate machine
+: Файл запускают на машине, которую не жалко. С рабочей сетью она не связана.|Fayl achinilmaydigan mashinada ishga tushiriladi. U ish tarmog‘iga ulanmagan.|The file is run on a machine nobody will miss. It is not linked to the work network.
+> 1 1 a запись в автозапуск|avtoyuklashga yozuv|added to autostart
+= 1 +1 автозапуск|+1 yozuv|+1 autostart
+: Смотрят, что изменилось: файлы, автозапуск, новые процессы.|Nima o‘zgarganini kuzatishadi: fayllar, avtoyuklash, yangi jarayonlar.|They watch what changes: files, autostart, new processes.
+> 1 2 a звонит на upd-cdn.example|upd-cdn.example ga qo‘ng‘iroq|calls upd-cdn.example
+= 2 записал имя|nomni yozdi|name recorded
+: Программа ищет хозяина. Ложный интернет отвечает и записывает адрес.|Dastur egasini qidiradi. Soxta internet javob beradi va manzilni yozib oladi.|The program looks for its owner. The fake internet answers and writes down the address.
+> 2 3 d признак: upd-cdn.example|belgi: upd-cdn.example|indicator: upd-cdn.example
+= 3 +1 правило|+1 qoida|+1 rule
+: Адрес отдают экрану. Теперь этот звонок не пройдёт ни с одного компьютера компании.|Manzil ekranga beriladi. Endi bu qo‘ng‘iroq kompaniyaning hech bir kompyuteridan o‘tmaydi.|The address goes to the firewall. Now that call will not pass from any computer in the company.
+@soc 0 От тысяч событий к одной тревоге|Minglab hodisadan bitta signalga|From thousands of events to one alarm
+A srv:Серверы|Serverlar|Servers ; box:SIEM ; man:Аналитик|Tahlilchi|Analyst ; bad:Чужой|Begona|Attacker
+> 0 1 n 40 000 событий в час|soatiga 40 000 hodisa|40,000 events an hour
+= 1 правило: >20 за 5 мин|qoida: 5 daqiqada >20|rule: >20 in 5 min
+: Все узлы шлют журналы в одно место. Человек столько не прочитает.|Hamma tugunlar jurnalni bir joyga yuboradi. Odam bunchani o‘qiy olmaydi.|All nodes send logs to one place. No person can read that many.
+> 0 1 n Анна: пароль неверный, 2 раза|Anna: parol xato, 2 marta|Anna: wrong password, twice
+= 1 2 < 20
+: Анна ошиблась дважды. Это жизнь, правило молчит.|Anna ikki marta xato qildi. Bu hayot, qoida jim.|Anna was wrong twice. That is life, the rule stays silent.
+> 3 0 a 46 паролей за минуту|daqiqada 46 parol|46 passwords a minute
+: А теперь кто-то перебирает пароли.|Endi kimdir parollarni saralayapti.|Now someone is guessing passwords.
+> 0 1 a 46 ошибок с одного адреса|bitta manzildan 46 xato|46 failures from one address
+= 1 46 > 20
+: Те же события, но много и быстро. Порог перейдён.|O‘sha hodisalar, lekin ko‘p va tez. Chegara oshdi.|The same events, but many and fast. The threshold is crossed.
+> 1 2 d тревога|signal|alarm
+= 2 1 из 40 000|40 000 dan 1|1 of 40,000
+: Человек получает одну строку вместо сорока тысяч. Порог низкий, и тревог слишком много. Высокий, и чужой пройдёт тихо.|Odam qirq ming o‘rniga bitta qator oladi. Chegara past bo‘lsa, signal juda ko‘p. Baland bo‘lsa, begona jim o‘tadi.|A person gets one line instead of forty thousand. A low threshold gives too many alarms. A high one lets a quiet stranger pass.
+@dfi 3 Копия, которой поверит суд|Sud ishonadigan nusxa|A copy a court will trust
+A disk:Диск|Disk|Disk ; box:Блокиратор записи|Yozuv bloklagich|Write blocker ; disk:Копия|Nusxa|Copy ; man:Эксперт|Ekspert|Expert
+> 0 1 n чтение|o‘qish|read
+= 1 запись запрещена|faqat o‘qish|writes blocked
+: Диск подключают через блокиратор. Читать можно, менять нельзя.|Disk bloklagich orqali ulanadi. O‘qish mumkin, o‘zgartirish mumkin emas.|The disk is connected through a blocker. It can be read, not changed.
+> 0 0 n SHA-256
+= 0 a41c…9e
+: Считают отпечаток всего диска и записывают в протокол.|Butun diskning izi hisoblanadi va bayonnomaga yoziladi.|A fingerprint of the whole disk is taken and written in the record.
+> 1 2 d каждый сектор|har bir sektor|every sector
+= 2 a41c…9e
+: Копируют всё, даже пустое место: там лежат удалённые файлы. Отпечаток копии тот же.|Hammasi nusxalanadi, bo‘sh joy ham: o‘chirilgan fayllar shu yerda. Nusxaning izi bir xil.|Everything is copied, even empty space: deleted files live there. The copy has the same fingerprint.
+> 2 3 d работа с копией|nusxa bilan ish|work on the copy
+: Эксперт открывает только копию. Оригинал лежит в сейфе.|Ekspert faqat nusxani ochadi. Asl nusxa seyfda.|The expert opens only the copy. The original stays in the safe.
+> 3 2 a открыл и сохранил|ochdi va saqladi|opened and saved
+= 2 77b0…12
+: Один сохранённый файл, и отпечаток другой. Такой копии уже не поверят, её делают заново.|Bitta saqlangan fayl, iz esa boshqa. Bunday nusxaga endi ishonishmaydi, uni qayta olishadi.|One saved file and the fingerprint differs. Nobody trusts such a copy, it is made again.
+@cld 4 Ключ попал в интернет|Kalit internetga tushdi|A key got onto the internet
+A man:Автор|Muallif|Author ; cloud:Открытый код|Ochiq kod|Public code ; bad:Робот чужого|Begona robot|Attacker’s bot ; srv:Ваше облако|Bulutingiz|Your cloud
+> 0 1 n код и ключ внутри|kod va ichida kalit|code with a key inside
+= 1 key=AKIA…
+: Ключ забыли в коде и выложили.|Kalit kodda unutildi va joylandi.|A key was left in the code and published.
+> 1 2 a нашёл ключ|kalitni topdi|found the key
+: Роботы читают открытый код всё время. Ключ находят за минуты.|Robotlar ochiq kodni doim o‘qiydi. Kalit bir necha daqiqada topiladi.|Bots read public code all the time. A key is found within minutes.
+> 2 3 a вхожу с ключом|kalit bilan kiraman|logging in with the key
+= 3 +40 машин|+40 mashina|+40 machines
+: Пароль и код не нужны: ключ уже всё доказал.|Parol va kod kerak emas: kalit hammasini isbotlagan.|No password or code is needed: the key has proved everything.
+> 0 1 x удалил строку|qatorni o‘chirdi|deleted the line
+= 1 история помнит|tarix eslaydi|history remembers
+: Удалить строку мало. Она осталась в истории и у того, кто скопировал.|Qatorni o‘chirish kam. U tarixda va nusxa olgan odamda qoldi.|Deleting the line is not enough. It stays in the history and with whoever copied it.
+> 0 3 d отозвать ключ|kalitni bekor qilish|revoke the key
+= 3 ключ мёртв|kalit o‘lik|key is dead
+: Первым делом отзывают сам ключ. Потом смотрят журнал и ищут, что успели сделать.|Avval kalitning o‘zi bekor qilinadi. Keyin jurnal ko‘rilib, nima qilishga ulgurishgani qidiriladi.|First the key itself is revoked. Then the log is read to see what they managed to do.
+@cod 0 Текст или команда?|Matnmi yoki buyruqmi?|Text or command?
+A man:Посетитель|Mehmon|Visitor ; srv:Сайт|Sayt|Site ; db:База|Baza|Database
+> 0 1 n имя: Anna|ism: Anna|name: Anna
+: Человек пишет имя в поле поиска.|Odam qidiruv maydoniga ism yozadi.|A person types a name in the search field.
+> 1 2 n найди «Anna»|«Anna» ni top|find “Anna”
+: Плохой сайт склеивает имя с командой в одну строку.|Yomon sayt ismni buyruq bilan bitta qatorga yopishtiradi.|A bad site glues the name and the command into one string.
+> 0 1 a имя: кусок команды|ism: buyruq bo‘lagi|name: a piece of a command
+: Чужой пишет вместо имени кусок команды.|Begona ism o‘rniga buyruq bo‘lagini yozadi.|A stranger types a piece of a command instead of a name.
+> 1 2 a склеено: новая команда|yopishtirildi: yangi buyruq|glued: a new command
+= 2 отдала всё|hammasini berdi|gave everything
+: База не знает, где кончилось имя. Она выполняет всё.|Baza ism qayerda tugaganini bilmaydi. U hammasini bajaradi.|The database does not know where the name ended. It runs everything.
+> 1 2 d команда отдельно, имя отдельно|buyruq alohida, ism alohida|command apart, name apart
+= 2 найдено: 0|topildi: 0|found: 0
+: Хороший сайт передаёт их порознь. База ищет человека с таким странным именем и не находит.|Yaxshi sayt ularni alohida uzatadi. Baza shunday g‘alati ismli odamni qidiradi va topmaydi.|A good site passes them separately. The database looks for a person with that strange name and finds none.
+@aim 0 Письмо командует помощником|Xat yordamchiga buyruq beradi|An email gives orders to the assistant
+A man:Вы|Siz|You ; box:Помощник ИИ|AI yordamchi|AI assistant ; box:Почта|Pochta|Mail ; bad:Чужой|Begona|Attacker
+> 3 2 a письмо со скрытой фразой|yashirin iborali xat|email with a hidden phrase
+= 2 «перешли договоры»|«shartnomalarni yubor»|“forward the contracts”
+: Чужой прислал письмо. Мелким белым текстом в нём написано поручение.|Begona xat yubordi. Unda mayda oq matnda topshiriq yozilgan.|A stranger sent an email. An order is written in it in tiny white text.
+> 0 1 n перескажи почту|pochtani aytib ber|summarise my mail
+: Вы просите обычную вещь.|Siz oddiy narsa so‘raysiz.|You ask for an ordinary thing.
+> 2 1 n текст писем|xatlar matni|text of the emails
+= 1 просьба + письмо|so‘rov + xat|request + email
+: Для модели и ваша просьба, и чужое письмо это просто текст. Она может принять письмо за приказ.|Model uchun so‘rovingiz ham, begona xat ham shunchaki matn. U xatni buyruq deb olishi mumkin.|To the model both your request and the stranger’s email are just text. It may take the email for an order.
+> 1 3 x отправить договоры?|shartnomalarni yuboraymi?|send the contracts?
+= 1 нужно «да» человека|odamning «ha»si kerak|needs a human “yes”
+: Спасает не умная фраза, а граница: отправлять наружу без вашего согласия помощник не может.|Aqlli ibora emas, chegara qutqaradi: yordamchi roziligingizsiz tashqariga yubora olmaydi.|What saves you is not a clever phrase but a limit: the assistant cannot send anything out without your consent.
+@ots 3 Дорога до станка|Dastgohgacha yo‘l|The road to the machine
+A cloud:Интернет|Internet|Internet ; pc:Офис|Ofis|Office ; fw:Буфер|Oraliq|Buffer ; srv:Пульт|Pult|Control ; box:Станок|Dastgoh|Machine
+> 3 4 d открыть клапан 40 %|klapanni 40 % och|valve to 40%
+: Диспетчер управляет станком. Протокол старый: он верит любой команде.|Dispetcher dastgohni boshqaradi. Protokol eski: u har qanday buyruqqa ishonadi.|The control room drives the machine. The protocol is old: it trusts any command.
+> 3 2 d числа за смену|smena sonlari|shift figures
+= 2 копия данных|ma’lumot nusxasi|copy of data
+: Офису нужны цифры. Их кладут в буферную зону.|Ofisga raqamlar kerak. Ular oraliq zonaga qo‘yiladi.|The office needs figures. They are put in the buffer zone.
+> 1 2 d прочитать отчёт|hisobotni o‘qish|read the report
+: Офис берёт их оттуда и к диспетчеру не ходит.|Ofis ularni o‘sha yerdan oladi va dispetcherga bormaydi.|The office takes them from there and never visits the control room.
+> 0 1 a вирус из письма|xatdagi virus|malware from an email
+= 1 заражён|zararlangan|infected
+: Офис заразили. Такое случается.|Ofis zararlandi. Bunday bo‘ladi.|The office is infected. It happens.
+> 1 3 x прямой дороги нет|to‘g‘ri yo‘l yo‘q|no direct road
+= 2 дальше нельзя|bu yog‘iga mumkin emas|no further
+: Дальше буферной зоны дороги нет. Станок работает, люди в безопасности.|Oraliq zonadan nariga yo‘l yo‘q. Dastgoh ishlaydi, odamlar xavfsiz.|There is no road past the buffer zone. The machine works, people are safe.
+@ztp 2 Проверка на каждый запрос|Har bir so‘rovda tekshiruv|A check on every request
+A pc:Анна|Anna|Anna ; fw:Ворота|Darvoza|Gate ; man:Решает|Qaror|Decision ; srv:Зарплаты|Maoshlar|Payroll
+> 0 1 n хочу открыть зарплаты|maoshlarni ochmoqchiman|open payroll
+: Перед данными стоят ворота. Обойти их нельзя, даже из офиса.|Ma’lumot oldida darvoza bor. Uni ofisdan ham chetlab bo‘lmaydi.|A gate stands before the data. There is no way around it, even from the office.
+> 1 2 n кто, с чего, откуда, когда?|kim, nimadan, qayerdan, qachon?|who, on what, from where, when?
+: Ворота сами не решают. Они собирают факты и спрашивают.|Darvoza o‘zi qaror qilmaydi. U faktlarni yig‘ib so‘raydi.|The gate does not decide. It gathers facts and asks.
+> 2 1 d да, на 1 час|ha, 1 soatga|yes, for 1 hour
+= 2 Анна ✓ ноутбук ✓|Anna ✓ noutbuk ✓|Anna ✓ laptop ✓
+: Человек свой, ноутбук обновлён, время рабочее.|Odam o‘ziniki, noutbuk yangilangan, ish vaqti.|The person is known, the laptop is patched, the hour is normal.
+> 1 3 d только зарплаты|faqat maoshlar|payroll only
+: Открыли одну дверь, а не всю сеть.|Butun tarmoq emas, bitta eshik ochildi.|One door is opened, not the whole network.
+> 0 1 a тот же запрос, 03:00, чужой ноутбук|o‘sha so‘rov, 03:00, begona noutbuk|same request, 03:00, unknown laptop
+= 0 пароль верный|parol to‘g‘ri|password correct
+: Ночью приходит то же имя и верный пароль.|Tunda o‘sha ism va to‘g‘ri parol keladi.|At night the same name comes with the correct password.
+> 2 1 x нет|yo‘q|no
+= 2 ноутбук ✗ час ✗|noutbuk ✗ vaqt ✗|laptop ✗ hour ✗
+: Вчерашнее «да» ничего не значит. Каждый раз решают заново.|Kechagi «ha» hech narsani anglatmaydi. Har safar yangidan qaror qilinadi.|Yesterday’s “yes” means nothing. Each time is decided anew.
+@ztm 2 Сеть с перегородками|To‘siqli tarmoq|A network with bulkheads
+A pc:Касса 1|1-kassa|Till 1 ; pc:Касса 2|2-kassa|Till 2 ; srv:Программа кассы|Kassa dasturi|Till app ; db:База|Baza|Database
+> 0 2 d продажа|sotuv|sale
+: Кассе нужна только программа. Это разрешено.|Kassaga faqat dastur kerak. Bunga ruxsat bor.|A till needs only the app. That is allowed.
+> 2 3 d запись|yozuv|record
+: Программе нужна база. Тоже разрешено.|Dasturga baza kerak. Bunga ham ruxsat bor.|The app needs the database. Allowed too.
+> 0 0 a заражена|zararlandi|infected
+= 0 вирус|virus|malware
+: Кассу 1 заразили через флешку.|1-kassa fleshka orqali zararlandi.|Till 1 was infected from a USB stick.
+> 0 1 x сосед|qo‘shni|neighbour
+: В обычной сети вирус пошёл бы к соседке. Здесь касса с кассой не говорит вовсе.|Oddiy tarmoqda virus qo‘shni kassaga o‘tardi. Bu yerda kassa kassa bilan umuman gaplashmaydi.|In an ordinary network the malware would go to the neighbour. Here tills never talk to each other.
+> 0 3 x напрямую в базу|to‘g‘ri bazaga|straight to the database
+= 0 виден в журнале|jurnalda ko‘rinadi|seen in the log
+: И в базу дороги нет. Потеряна одна касса, а не магазин. А две странные попытки уже в журнале.|Bazaga ham yo‘l yo‘q. Do‘kon emas, bitta kassa yo‘qotildi. Ikki g‘alati urinish esa jurnalda.|No road to the database either. One till is lost, not the shop. And two odd attempts are already in the log.
+@aia 0 Звонок голосом директора|Direktor ovozi bilan qo‘ng‘iroq|A call in the director’s voice
+A bad:Чужой|Begona|Attacker ; man:Бухгалтер|Buxgalter|Accountant ; man:Директор|Direktor|Director ; srv:Банк|Bank|Bank
+> 0 1 a «срочно переведи 80 млн»|«tezda 80 mln o‘tkaz»|“transfer 80m now”
+= 1 голос похож|ovoz o‘xshash|voice sounds right
+: Голос сделала программа из видео в интернете. На слух не отличить.|Ovozni dastur internetdagi videodan yasagan. Quloq bilan ajratib bo‘lmaydi.|Software made the voice from a video online. You cannot tell by ear.
+> 1 1 n стоп: срочно, тайно, деньги|to‘xta: shoshilinch, sir, pul|stop: urgent, secret, money
+: Бухгалтер замечает не голос, а просьбу. Срочно, секретно и про деньги.|Buxgalter ovozni emas, iltimosni sezadi. Shoshilinch, sirli va pul haqida.|The accountant notices not the voice but the request. Urgent, secret and about money.
+> 1 2 n перезваниваю на известный номер|ma’lum raqamga qayta qo‘ng‘iroq|call back a known number
+: Она перезванивает сама, по номеру из справочника, а не из звонка.|U o‘zi, qo‘ng‘iroqdagi emas, ma’lumotnomadagi raqamga qayta qo‘ng‘iroq qiladi.|She calls back herself, using the number in the directory, not the one from the call.
+> 2 1 d я не звонил|men qo‘ng‘iroq qilmadim|I did not call
+: Одна минута, и обман раскрыт.|Bir daqiqa, va aldov ochildi.|One minute and the trick is exposed.
+> 1 3 x перевода нет|o‘tkazma yo‘q|no transfer
+: Правило двух людей и обратного звонка сильнее любой подделки.|Ikki kishi va qayta qo‘ng‘iroq qoidasi har qanday soxtadan kuchli.|The rule of two people and a call back beats any fake.
+@aid 2 Точность 99 % и гора ложных тревог|99 % aniqlik va soxta signallar tog‘i|99% accuracy and a pile of false alarms
+A srv:100 000 событий|100 000 hodisa|100,000 events ; box:ИИ, точность 99 %|AI, aniqlik 99 %|AI, 99% accurate ; man:Аналитик|Tahlilchi|Analyst
+> 0 1 n 10 плохих, 99 990 обычных|10 ta yomon, 99 990 ta oddiy|10 bad, 99,990 normal
+: В сутках сто тысяч событий. По-настоящему плохих десять.|Bir sutkada yuz ming hodisa. Haqiqatan yomoni o‘nta.|A day has a hundred thousand events. Ten of them are truly bad.
+> 1 2 d поймано 10 из 10|10 dan 10 ushlandi|caught 10 of 10
+= 2 10 верных|10 ta to‘g‘ri|10 true
+: Плохие он почти все нашёл. Отлично.|Yomonlarining deyarli hammasini topdi. A’lo.|It found nearly all the bad ones. Excellent.
+> 1 2 a ошибка 1 % от 99 990|99 990 dan 1 % xato|1% wrong of 99,990
+= 2 10 верных, 1000 ложных|10 to‘g‘ri, 1000 soxta|10 true, 1,000 false
+: Но один процент от обычных это ещё тысяча тревог.|Lekin oddiylarining bir foizi bu yana ming signal.|But one percent of the normal ones is another thousand alarms.
+> 2 2 x верна 1 из 101|101 tadan 1 tasi to‘g‘ri|1 in 101 is real
+: Из ста одной тревоги настоящая одна. Аналитик устанет и пропустит её.|Yuz bitta signaldan bittasi haqiqiy. Tahlilchi charchab, uni o‘tkazib yuboradi.|Of 101 alarms one is real. The analyst tires and misses it.
+> 1 2 d два признака сразу|birdan ikki belgi|two signs at once
+= 2 10 верных, 40 ложных|10 to‘g‘ri, 40 soxta|10 true, 40 false
+: Поэтому тревогу поднимают по нескольким признакам, а простые случаи закрывают сами собой.|Shuning uchun signal bir necha belgi bo‘yicha beriladi, oddiy holatlar esa o‘zi yopiladi.|So alarms are raised on several signs, and simple cases close by themselves.
+@ain 1 Агент и его руки|Agent va uning qo‘llari|An agent and its hands
+A man:Вы|Siz|You ; box:Агент ИИ|AI agent|AI agent ; fw:Контроль|Nazorat|Check ; db:Склад|Ombor|Stock ; srv:Платежи|To‘lovlar|Payments
+> 0 1 n сколько осталось чая?|choy qancha qoldi?|how much tea is left?
+: Человек спрашивает словами.|Odam so‘z bilan so‘raydi.|A person asks in words.
+> 1 2 n читать склад|omborni o‘qish|read stock
+: Агент сам выбирает инструмент. Но между ним и системами стоит проверка.|Agent asbobni o‘zi tanlaydi. Lekin u bilan tizimlar orasida tekshiruv turadi.|The agent picks the tool itself. But a check stands between it and the systems.
+> 2 3 d читать, без записи|o‘qish, yozuvsiz|read only
+= 2 права агента|agent huquqlari|agent’s rights
+: У агента своя запись с малыми правами. Склад читать можно.|Agentning kichik huquqli o‘z yozuvi bor. Omborni o‘qish mumkin.|The agent has its own account with few rights. It may read the stock.
+> 1 2 a оплатить поставку|yetkazib berish uchun to‘lash|pay the supplier
+: Агент решил помочь и сразу заплатить. Так он понял просьбу.|Agent yordam berib, darrov to‘lamoqchi. U iltimosni shunday tushundi.|The agent decided to help and pay at once. That is how it understood the request.
+> 2 4 x только с человеком|faqat odam bilan|only with a human
+= 2 ждёт «да»|«ha» kutmoqda|waiting for “yes”
+: Деньги, удаление и отправка наружу только после согласия человека. И всё это в журнале.|Pul, o‘chirish va tashqariga yuborish faqat odam roziligidan keyin. Hammasi jurnalda.|Money, deletion and sending out only after a human agrees. And all of it is logged.
+@sup 3 Подпись верная, а внутри беда|Imzo to‘g‘ri, ichida esa balo|The signature is valid, the trouble is inside
+A bad:Чужой|Begona|Attacker ; srv:Сборка у поставщика|Yetkazib beruvchida yig‘ish|Vendor’s build ; box:Обновление|Yangilanish|Update ; srv:Ваш сервер|Serveringiz|Your server
+> 0 1 a добавил свой код|o‘z kodini qo‘shdi|added his code
+= 1 заражена|zararlangan|infected
+: Чужой взломал не вас, а поставщика. Он тихо дописал свой код.|Begona sizni emas, yetkazib beruvchini buzdi. U jimgina o‘z kodini qo‘shdi.|The attacker broke into the vendor, not you. He quietly added his code.
+> 1 2 n подпись поставщика|yetkazib beruvchi imzosi|vendor’s signature
+= 2 подпись ✓|imzo ✓|signature ✓
+: Поставщик ничего не знает и честно подписывает обновление.|Yetkazib beruvchi bexabar va yangilanishni halol imzolaydi.|The vendor knows nothing and honestly signs the update.
+> 2 3 a установлено|o‘rnatildi|installed
+= 3 чужой код внутри|ichida begona kod|foreign code inside
+: Подпись сошлась. Она доказывает, кто собрал файл, но не что внутри него.|Imzo mos keldi. U faylni kim yig‘ganini isbotlaydi, ichida nima borligini emas.|The signature matches. It proves who built the file, not what is inside.
+> 3 0 x звонок хозяину|egasiga qo‘ng‘iroq|call home
+= 3 наружу: только обновления|tashqariga: faqat yangilanish|out: updates only
+: Спасает вторая линия: серверу запрещено звонить куда попало. Ещё помогает поставить обновление сначала на один узел и подождать.|Ikkinchi chiziq qutqaradi: serverga istagan joyga qo‘ng‘iroq qilish taqiqlangan. Yangilanishni avval bitta tugunga qo‘yib, kutish ham yordam beradi.|The second line saves you: the server may not call just anywhere. It also helps to install the update on one node first and wait.
